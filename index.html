@@ -70,6 +70,12 @@ button { cursor: pointer; }
 .btn.primary:hover { background: var(--pink-dark); }
 .btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn.danger { color: var(--danger); }
+.inbox { border: 2px solid var(--pink); border-radius: 16px; background: #fff0f6; padding: 12px 14px; margin-bottom: 16px; }
+.inbox-h { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
+.inbox-item { display: flex; gap: 10px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px dashed var(--line); padding: 10px 0 4px; }
+.inbox-txt { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.inbox-btns { display: flex; gap: 8px; }
+.btn.armed { background: var(--danger); color: #fff; border-color: var(--danger); }
 .btn.danger.armed { background: var(--danger); color: #fff; border-color: var(--danger); }
 .btn.small { padding: 5px 12px; font-size: 13px; }
 
@@ -300,6 +306,7 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
     { id: "instagram", nome: "Instagram" },
     { id: "balcao", nome: "Balcão da loja" },
     { id: "marketplace", nome: "Marketplace" },
+    { id: "site", nome: "Formulário" },
   ];
   const ORI = Object.fromEntries(ORIGEM.map(o => [o.id, o]));
   const MARKETPLACES = ["Mercado Livre", "Shopee", "Elo7", "Amazon", "Outro"];
@@ -309,26 +316,33 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
   const PIX = "papelemagia@icloud.com";
   const PRAZO_ARTE_DIAS = 3;
 
-  // Catálogo Volta às Aulas: mesmos produtos e preços de 2026, mais o Kit Higiene (preço sugerido, a confirmar)
+  // Catálogo Volta às Aulas 2027 (aprovado pelo Manoel em 29/11/2026). Os ids são os mesmos do formulário de pedido (pedido/index.html).
   const CATALOGO_PADRAO = [
-    { id: "glossy-p", grupo: "Etiqueta Glossy", nome: "Etiqueta Glossy Kit P", det: "40 etiquetas, resistentes à água", preco: 35.90 },
-    { id: "glossy-m", grupo: "Etiqueta Glossy", nome: "Etiqueta Glossy Kit M", det: "100 etiquetas, resistentes à água", preco: 63.90 },
-    { id: "glossy-g", grupo: "Etiqueta Glossy", nome: "Etiqueta Glossy Kit G", det: "150 etiquetas, resistentes à água", preco: 79.90 },
-    { id: "vinil-p", grupo: "Etiqueta Vinil", nome: "Etiqueta Vinil Kit P", det: "40 etiquetas à prova d'água", preco: 40.00 },
-    { id: "vinil-m", grupo: "Etiqueta Vinil", nome: "Etiqueta Vinil Kit M", det: "100 etiquetas à prova d'água", preco: 69.90 },
-    { id: "vinil-g", grupo: "Etiqueta Vinil", nome: "Etiqueta Vinil Kit G", det: "150 etiquetas à prova d'água", preco: 89.90 },
-    { id: "termo", grupo: "Etiquetas Termocolantes", nome: "Etiquetas termocolantes", det: "50 etiquetas 4x1 cm", preco: 55.90 },
+    { id: "kit-completo", grupo: "Kit Volta às Aulas Completo", nome: "Kit Volta às Aulas Completo", det: "Agenda 2 dias, Etiquetas Vinil Kit G, squeeze, tag PVC e kit higiene", preco: 265.00, novo: true },
+    { id: "glossy-p", grupo: "Etiqueta Glossy", nome: "Etiqueta Glossy Kit P", det: "50 etiquetas, resistentes à água", preco: 35.90 },
+    { id: "glossy-m", grupo: "Etiqueta Glossy", nome: "Etiqueta Glossy Kit M", det: "120 etiquetas, resistentes à água", preco: 63.90 },
+    { id: "glossy-g", grupo: "Etiqueta Glossy", nome: "Etiqueta Glossy Kit G", det: "194 etiquetas, resistentes à água", preco: 79.90 },
+    { id: "vinil-p", grupo: "Etiqueta Vinil", nome: "Etiqueta Vinil Kit P", det: "50 etiquetas à prova d'água", preco: 40.00 },
+    { id: "vinil-m", grupo: "Etiqueta Vinil", nome: "Etiqueta Vinil Kit M", det: "120 etiquetas à prova d'água", preco: 69.90 },
+    { id: "vinil-g", grupo: "Etiqueta Vinil", nome: "Etiqueta Vinil Kit G", det: "194 etiquetas à prova d'água", preco: 89.90 },
+    { id: "termo", grupo: "Termocolantes e tags", nome: "Etiquetas termocolantes", det: "50 etiquetas 4x1 cm", preco: 55.90 },
+    { id: "tag", grupo: "Termocolantes e tags", nome: "Tag de identificação", det: "Papel matte 180 g plastificado, com corrente bolinha", preco: 12.90 },
+    { id: "tag-pvc", grupo: "Termocolantes e tags", nome: "Tag de identificação em PVC", det: "PVC, com corrente bolinha", preco: 15.90, novo: true },
     { id: "squeeze", grupo: "Squeeze de Alumínio Personalizado", nome: "Squeeze de alumínio 500 ml", det: "Personalizado com nome e tema", preco: 79.90 },
     { id: "squeeze-bico", grupo: "Squeeze de Alumínio Personalizado", nome: "Squeeze de alumínio 500 ml com bico automático", det: "Personalizado com nome e tema", preco: 89.90 },
-    { id: "tag", grupo: "Outros personalizados", nome: "Tag de identificação", det: "Papel matte 180 g plastificado, com corrente bolinha", preco: 12.90 },
-    { id: "chaveiro", grupo: "Outros personalizados", nome: "Chaveiro acrílico", det: "4 cm, adesivo vinil", preco: 9.50 },
-    { id: "tabuada", grupo: "Outros personalizados", nome: "Chaveiro tabuada", det: "7x3,5 cm, tabuada do 1 ao 10", preco: 24.90 },
-    { id: "agenda", grupo: "Outros personalizados", nome: "Agenda escolar 2027", det: "2 dias por página, com nome e tema", preco: 79.90 },
-    { id: "kit-fofa", grupo: "Outros personalizados", nome: "Kit Papelaria Fofa", det: "Bloco, canetas, borrachas, marca-textos, lapiseira, apontador e lápis", preco: 69.90 },
-    { id: "kit-higiene", grupo: "Outros personalizados", nome: "Kit Higiene", det: "Preço sugerido, a confirmar", preco: 79.90, novo: true },
+    { id: "agenda", grupo: "Agenda e papelaria", nome: "Agenda escolar 2027 (2 dias por página)", det: "Personalizada com nome e tema", preco: 69.90 },
+    { id: "agenda-1dia", grupo: "Agenda e papelaria", nome: "Agenda escolar 2027 (1 dia por página)", det: "Personalizada com nome e tema", preco: 89.90, novo: true },
+    { id: "kit-fofa", grupo: "Agenda e papelaria", nome: "Kit Papelaria Fofa", det: "Bloco, canetas, borrachas, marca-textos, lapiseira, apontador e lápis", preco: 69.90 },
+    { id: "chaveiro", grupo: "Chaveiros", nome: "Chaveiro acrílico", det: "4 cm, adesivo vinil", preco: 9.50 },
+    { id: "tabuada", grupo: "Chaveiros", nome: "Chaveiro tabuada", det: "7x3,5 cm, tabuada do 1 ao 10", preco: 24.90 },
+    { id: "alfabeto", grupo: "Chaveiros", nome: "Chaveiro alfabeto", det: "7x3,5 cm, com o alfabeto", preco: 24.90, novo: true },
+    { id: "kit-higiene", grupo: "Kit Higiene e toalha", nome: "Kit Higiene", det: "Estojo e toalha personalizados, escova e pasta de dente", preco: 59.90, novo: true },
+    { id: "toalha", grupo: "Kit Higiene e toalha", nome: "Toalha personalizada", det: "Toalhinha com nome e tema", preco: 29.90, novo: true },
   ];
+  // Promoção do catálogo 2027: 10% de desconto nos pedidos feitos até 31/12/2026
+  const FIM_PROMO = new Date("2027-01-01T00:00:00-03:00");
 
-  const state = { tab: "pedidos", filtro: null, busca: "", pedidos: [], clientes: [], precos: {}, sedex: {}, loaded: false, modo: "carregando", erro: "" };
+  const state = { tab: "pedidos", filtro: null, busca: "", pedidos: [], clientes: [], solicitacoes: [], verDescartadas: false, precos: {}, sedex: {}, loaded: false, modo: "carregando", erro: "" };
   let db = null;
   const mem = { pedidos: new Map(), clientes: new Map() };
 
@@ -443,12 +457,15 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
     if (/termo/.test(n)) return "termo";
     if (/vinil|prova d/.test(n)) return tam ? "vinil-" + tam : null;
     if (/glossy/.test(n)) return tam ? "glossy-" + tam : null;
+    if (/completo/.test(n)) return "kit-completo";
     if (/higiene/.test(n)) return "kit-higiene";
+    if (/toalh/.test(n)) return "toalha";
     if (/squeeze|garrafa/.test(n)) return /bico|automatic/.test(n) ? "squeeze-bico" : "squeeze";
     if (/tabuada/.test(n)) return "tabuada";
+    if (/alfabeto|abc/.test(n)) return "alfabeto";
     if (/chaveiro/.test(n)) return "chaveiro";
-    if (/\btag\b/.test(n)) return "tag";
-    if (/agenda/.test(n)) return "agenda";
+    if (/\btag\b/.test(n)) return /pvc/.test(n) ? "tag-pvc" : "tag";
+    if (/agenda/.test(n)) return /\b1 dia|um dia/.test(n) ? "agenda-1dia" : "agenda";
     if (/papelaria|fofa|fofo/.test(n)) return "kit-fofa";
     return null;
   }
@@ -557,6 +574,10 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
       if (!snap.metadata.fromCache) { state.loaded = true; state.erro = ""; clearTimeout(timer); }
       if (!painel || painel.tipo !== "editor") render(); refreshPanel();
     }, e => { clearTimeout(timer); state.loaded = true; state.erro = (navigator.onLine === false ? "Sem internet. Os pedidos aparecem assim que a conexão voltar." : "Não foi possível carregar os pedidos. Recarregue a página mais tarde."); render(); });
+    db.collection("solicitacoes").onSnapshot(snap => {
+      state.solicitacoes = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+      if (state.tab === "pedidos" && (!painel || painel.tipo !== "editor")) render();
+    }, () => {});
     db.collection("clientes").onSnapshot(snap => { state.clientes = snap.docs.map(d => ({ ...d.data(), id: d.id })); if (state.tab === "clientes") render(); }, () => {});
     db.doc("config/catalogo").onSnapshot(d => { state.precos = (d.exists && d.data().precos) || {}; state.sedex = (d.exists && d.data().sedex) || {}; if (state.tab === "catalogo") render(); }, () => {});
   }
@@ -580,7 +601,7 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
     const cont = Object.fromEntries(STATUS.map(s => [s.id, 0]));
     let vendido = 0, aReceber = 0;
     ps.forEach(p => { cont[p.status] = (cont[p.status] || 0) + 1; const t = totais(p); vendido += t.total; aReceber += t.saldo; });
-    let h = `<section class="summary" aria-label="Resumo">`;
+    let h = viewSolicitacoes() + `<section class="summary" aria-label="Resumo">`;
     STATUS.forEach(s => { h += `<button class="stat" data-filtro="${s.id}" aria-pressed="${state.filtro === s.id}" title="${s.nome}"><span class="lbl"><span class="dot d-${s.id}"></span>${s.curto}</span><span class="val num">${cont[s.id]}</span></button>`; });
     h += `<div class="stat money"><span class="lbl">Total vendido</span><span class="val num">${brl(vendido)}</span></div>`;
     h += `<div class="stat money"><span class="lbl">A receber</span><span class="val num">${brl(aReceber)}</span></div></section>`;
@@ -612,6 +633,58 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
       </button>`;
     });
     return h + `</div>`;
+  }
+
+  // ---------- pedidos que chegaram pelo formulário (pedido/index.html) ----------
+  const LINK_FORMULARIO = new URL("pedido/", location.href.replace(/[^/]*$/, "")).href;
+  function resumoSolicitacao(s) {
+    const ks = Array.isArray(s.criancas) ? s.criancas : [];
+    return ks.map(k => {
+      const its = (Array.isArray(k.itens) ? k.itens : []).map(i => `${Number(i.qtd) || 1}× ${(produto(i.produto) || {}).nome || i.produto}${i.cor ? " (" + i.cor + ")" : ""}`);
+      return `${k.nome || "Sem nome"}${k.tema ? " · " + k.tema : ""}: ${its.join(", ")}`;
+    });
+  }
+  function viewSolicitacoes() {
+    const novas = state.solicitacoes.filter(s => s.situacao === "nova").sort((a, b) => String(a.recebidoEm).localeCompare(String(b.recebidoEm)));
+    if (!novas.length) return "";
+    let h = `<section class="inbox" aria-label="Pedidos do formulário"><div class="inbox-h"><strong>${novas.length === 1 ? "1 pedido novo" : novas.length + " pedidos novos"} pelo formulário</strong><span class="hint">Confira e crie o pedido. Os preços vêm do catálogo do app.</span></div>`;
+    novas.forEach(s => {
+      const ent = ENT[s.entrega?.tipo]?.nome || "Retirar na loja";
+      h += `<div class="inbox-item"><div class="inbox-txt"><strong>${esc(s.responsavel)}</strong> <span class="hint">· ${esc(fmtPhone(s.telefone))} · ${esc(ent)} · ${esc(fmtDate(s.recebidoEm))} · protocolo ${esc(s.protocolo)}</span>
+        ${resumoSolicitacao(s).map(l => `<div class="hint">${esc(l)}</div>`).join("")}${s.obs ? `<div class="hint"><em>Obs.: ${esc(s.obs)}</em></div>` : ""}</div>
+        <div class="inbox-btns"><button class="btn small primary" data-importar="${esc(s.id)}">Criar pedido</button><button class="btn small" data-descartar="${esc(s.id)}">Descartar</button></div></div>`;
+    });
+    return h + `</section>`;
+  }
+  // Monta um pedido novo (ainda não salvo) a partir do que o cliente enviou
+  function pedidoDaSolicitacao(s) {
+    const ks = (Array.isArray(s.criancas) ? s.criancas : []).slice(0, 8);
+    const criancas = ks.map(k => ({ nome: String(k.nome || "").slice(0, 60), tema: String(k.tema || "").slice(0, 80), escola: String(k.escola || "").slice(0, 80), serie: String(k.serie || "").slice(0, 30) }));
+    const itens = [], cores = [];
+    ks.forEach((k, n) => (Array.isArray(k.itens) ? k.itens : []).forEach(i => {
+      const pr = produto(i.produto); const qtd = Math.max(1, Math.min(99, parseInt(i.qtd, 10) || 1));
+      const cor = ["Azul", "Verde", "Rosa", "Roxo"].includes(i.cor) ? i.cor : "";
+      if (pr) itens.push({ produto: pr.id, desc: pr.nome + (cor ? ` (cor ${cor.toLowerCase()})` : ""), qtd, preco: pr.preco, feito: false, crianca: n });
+      else itens.push({ produto: "", desc: String(i.produto || "Produto"), qtd, preco: 0, feito: false, crianca: n, revisar: true });
+      if (cor) cores.push(`${pr ? pr.nome : i.produto} de ${k.nome || "criança " + (n + 1)}: cor ${cor.toLowerCase()}`);
+    }));
+    const e = s.entrega || {}; const tipo = ENT[e.tipo] ? e.tipo : "retirada";
+    const sub = itens.reduce((a, i) => a + i.qtd * i.preco, 0);
+    const recebido = new Date(s.recebidoEm || Date.now());
+    const desconto = recebido < FIM_PROMO ? Math.round(sub * 0.10 * 100) / 100 : 0;
+    const obs = [cores.join("; "), s.obs ? "Cliente: " + String(s.obs).slice(0, 1500) : "", desconto ? "10% de desconto da promoção até 31/12/2026" : ""].filter(Boolean).join(" · ");
+    const texto = [`Pedido pelo formulário · protocolo ${s.protocolo} · ${recebido.toLocaleString("pt-BR")}`, `Responsável: ${s.responsavel} · ${fmtPhone(s.telefone)}${s.email ? " · " + s.email : ""}`, ...resumoSolicitacao(s), `Entrega: ${ENT[tipo].nome}${e.endereco ? " · " + e.endereco : ""}${e.cep ? " · CEP " + fmtCep(e.cep) : ""}`, `Pagamento preferido: ${s.pagamento || "não informado"}`, s.obs ? `Observações: ${s.obs}` : ""].filter(Boolean).join("\n");
+    return {
+      id: newId(), numero: null, status: "recebido", origem: "site", responsavel: String(s.responsavel || "").slice(0, 120), telefone: digits(s.telefone),
+      obs, itens, desconto, pago: 0, formaPagamento: ["Pix", "Cartão de crédito"].includes(s.pagamento) ? s.pagamento : "",
+      textoOriginal: texto, criadoEm: new Date().toISOString(), criancas: criancas.length ? criancas : [{ nome: "", tema: "", escola: "", serie: "" }],
+      entrega: { tipo, frete: 0, endereco: tipo === "retirada" ? "" : String(e.endereco || "").slice(0, 300), cep: tipo === "sedex" ? digits(e.cep).slice(0, 8) : "", rastreio: "" },
+      solicitacaoId: s.id, protocolo: s.protocolo,
+    };
+  }
+  async function marcarSolicitacao(id, patch) {
+    if (db) await db.collection("solicitacoes").doc(id).update(patch);
+    else { state.solicitacoes = state.solicitacoes.map(s => s.id === id ? { ...s, ...patch } : s); render(); }
   }
 
   function viewClientes() {
@@ -646,8 +719,9 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
       <div><h3>Confirmação</h3><p>Os pedidos só são confirmados mediante pagamento integral, pois se trata de um produto personalizado.</p></div>
       <div><h3>Arte</h3><p>Enviada em até ${PRAZO_ARTE_DIAS} dias úteis após o pagamento. Depois da aprovação, não é mais possível modificar.</p></div>
       <div><h3>Entrega</h3><p>Retirada na loja (${esc(LOJA)}), Sedex ou Uber Moto. O frete é somado ao pedido.</p></div>
-      <div><h3>Onde chegam os pedidos</h3><p>WhatsApp, Instagram ou no balcão da loja.</p></div></div>`;
-    h += `<div class="toolbar"><span class="count">Mesmos produtos e preços de 2026. Alterou algum? Salve aqui e ele vale para os próximos pedidos.</span></div>`;
+      <div><h3>Onde chegam os pedidos</h3><p>WhatsApp, Instagram, balcão da loja e o formulário para clientes.</p></div></div>
+      <div class="notice" style="margin-bottom:16px;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap"><span><strong>Formulário de pedido para clientes:</strong> <a href="${esc(LINK_FORMULARIO)}" target="_blank" rel="noopener">${esc(LINK_FORMULARIO)}</a>. Os pedidos enviados aparecem no alto da aba Pedidos.</span><button class="btn small" id="copiar-form" type="button">Copiar link</button></div>`;
+    h += `<div class="toolbar"><span class="count">Produtos e preços do catálogo 2027. Os pedidos até 31/12/2026 têm 10% de desconto. Alterou algum preço? Salve aqui e ele vale para os próximos pedidos.</span></div>`;
     h += `<div class="cat"><table><thead><tr><th>Produto</th><th>Detalhe</th><th style="text-align:right">Preço</th></tr></thead><tbody>`;
     let g = "";
     cat.forEach(c => {
@@ -673,6 +747,13 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
     if (busca) busca.oninput = () => { state.busca = busca.value; const pos = busca.selectionStart; render(); const b2 = document.getElementById("busca"); b2.focus(); b2.setSelectionRange(pos, pos); };
     main.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrirDetalhe(b.dataset.abrir));
     main.querySelectorAll("[data-novo]").forEach(b => b.onclick = () => abrirEditor(null));
+    main.querySelectorAll("[data-importar]").forEach(b => b.onclick = () => { const s = state.solicitacoes.find(x => x.id === b.dataset.importar); if (s) abrirEditor(null, pedidoDaSolicitacao(s)); });
+    main.querySelectorAll("[data-descartar]").forEach(b => b.onclick = () => {
+      if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Confirmar"; setTimeout(() => { if (b.isConnected) { b.classList.remove("armed"); b.textContent = "Descartar"; } }, 4000); return; }
+      run(() => marcarSolicitacao(b.dataset.descartar, { situacao: "descartada", descartadaEm: new Date().toISOString() }), "Pedido do formulário descartado").catch(() => {});
+    });
+    const cf = document.getElementById("copiar-form");
+    if (cf) cf.onclick = async () => { try { await navigator.clipboard.writeText(LINK_FORMULARIO); toast("Link do formulário copiado"); } catch (e) { toast(LINK_FORMULARIO); } };
     main.querySelectorAll("[data-ver-cliente]").forEach(b => b.onclick = () => { state.tab = "pedidos"; state.filtro = null; state.busca = b.dataset.verCliente; render(); });
     const sp = document.getElementById("salvar-precos");
     if (sp) sp.onclick = () => {
@@ -797,8 +878,8 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
     };
   }
 
-  function abrirEditor(orig) {
-    const r = orig ? JSON.parse(JSON.stringify(orig)) : { id: newId(), numero: null, status: "recebido", origem: "whatsapp", responsavel: "", telefone: "", obs: "", itens: [], desconto: 0, pago: 0, formaPagamento: "", textoOriginal: "", criadoEm: new Date().toISOString() };
+  function abrirEditor(orig, modelo) {
+    const r = orig ? JSON.parse(JSON.stringify(orig)) : modelo ? JSON.parse(JSON.stringify(modelo)) : { id: newId(), numero: null, status: "recebido", origem: "whatsapp", responsavel: "", telefone: "", obs: "", itens: [], desconto: 0, pago: 0, formaPagamento: "", textoOriginal: "", criadoEm: new Date().toISOString() };
     r.criancas = JSON.parse(JSON.stringify(criancasDe(r)));
     r.entrega = entregaDe(r);
     if (orig && r.entrega.frete > 0 && r.entrega.freteManual === undefined) r.entrega.freteManual = true;
@@ -834,7 +915,7 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
         <label class="f full">Observações<input id="e-obs" value="${esc(r.obs)}" placeholder="Ex.: enviar a arte de manhã"></label></div>
         <div class="totals num" id="tt"></div></section>`;
     const f = `<button class="btn" id="cancelar">Cancelar</button><button class="btn primary" id="salvar">${orig ? "Salvar alterações" : "Criar pedido"}</button>`;
-    shell(orig ? `Editar pedido nº ${orig.numero}` : "Novo pedido", b, f);
+    shell(orig ? `Editar pedido nº ${orig.numero}` : modelo ? `Novo pedido do formulário · ${esc(modelo.protocolo || "")}` : "Novo pedido", b, f);
 
     const tb = document.getElementById("tb");
     const kidsEl = document.getElementById("kids");
@@ -979,7 +1060,11 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
         r.clienteId = cid;
         if (!c || c.nome !== r.responsavel || (r.telefone && digits(c.telefone) !== r.telefone)) { try { await salvarCliente({ id: cid, nome: r.responsavel, telefone: r.telefone || (c && c.telefone) || "" }); } catch (e) { /* o pedido ainda é salvo */ } }
       }
-      try { await run(() => salvarPedido(r), orig ? "Pedido atualizado" : `Pedido nº ${r.numero} criado`); painel = null; render(); abrirDetalhe(r.id); }
+      try {
+        await run(() => salvarPedido(r), orig ? "Pedido atualizado" : `Pedido nº ${r.numero} criado`);
+        if (!orig && r.solicitacaoId) { try { await marcarSolicitacao(r.solicitacaoId, { situacao: "importada", pedidoId: r.id, numero: r.numero, importadaEm: new Date().toISOString() }); } catch (e) { toast("Pedido criado, mas não consegui tirar ele da lista do formulário. Descarte à mão."); } }
+        painel = null; render(); abrirDetalhe(r.id);
+      }
       catch (e) { btn.disabled = false; }
     };
   }

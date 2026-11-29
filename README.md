@@ -15,6 +15,7 @@ App de pedidos da papelaria Papel & Magia (Rua Tabor, 456). Usado pelo Manoel e 
 | Arquivo | Para que serve |
 | --- | --- |
 | `index.html` | O app (mesmas telas e funções da versão 1.0) |
+| `pedido/` | Formulário público de pedido para os clientes (sem login) |
 | `nuvem.js` | Login e ligação com o banco de dados do Supabase |
 | `config.js` | Endereço do Supabase e chave pública |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Instalação no celular e ícone com o logo |
@@ -23,3 +24,16 @@ App de pedidos da papelaria Papel & Magia (Rua Tabor, 456). Usado pelo Manoel e 
 
 A chave em `config.js` é a chave pública do Supabase, feita para ficar no navegador.
 Quem protege os dados são as regras do banco (RLS): sem login de alguém da equipe, nada é entregue.
+
+## Formulário de pedido para clientes
+
+Endereço: `https://manoeltn.github.io/papel-e-magia-pedidos/pedido/`
+
+O cliente escolhe os produtos de cada criança, preenche os dados e a entrega, e envia.
+O pedido cai na tabela `solicitacoes` pela função `enviar_pedido`, que confere os dados
+e limita os envios (5 por WhatsApp por hora). Quem está fora da equipe não consegue ler nada.
+No app, os pedidos novos aparecem no alto da aba Pedidos, com os botões "Criar pedido" e "Descartar".
+Os preços usados no pedido são sempre os do catálogo do app, não os que o formulário mostrou.
+
+Ao mudar o catálogo, atualize a lista de produtos nos dois lugares: `CATALOGO_PADRAO` em `index.html`
+e `GRUPOS` em `pedido/index.html` (os ids precisam ser os mesmos).
