@@ -98,6 +98,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 
 .ok{text-align:center}
 .ok .proto{display:inline-block;font-family:Fredoka;font-size:30px;letter-spacing:.12em;background:var(--yellow);border:2.5px solid var(--line);border-radius:16px;padding:6px 18px;margin:10px 0;box-shadow:4px 4px 0 var(--line)}
 .ok ol{text-align:left;padding-left:22px}
+.ok .pagar{font-size:17px;margin-top:6px}
+.ok .pagar strong{font-family:Fredoka;font-size:26px;display:block;margin-top:2px}
+.card>.pix{margin:4px 0 0;justify-content:flex-start}
 .ok li{margin:8px 0}
 .pix{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .pix code{font:800 16px Nunito;background:var(--soft);border-radius:10px;padding:6px 10px}
@@ -111,7 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   <header class="top">
     <img src="fotos/logo.png" alt="Papel &amp; Magia">
     <h1>Faça seu pedido</h1>
-    <p>Volta às Aulas 2027. Escolha os produtos de cada criança, e a gente confirma tudo com você pelo WhatsApp antes do pagamento.</p>
+    <p>Volta às Aulas 2027. Escolha os produtos de cada criança, envie o pedido e pague por Pix.</p>
     <div class="promo" id="promo" hidden>10% OFF em pedidos até 31/12/2026</div>
   </header>
 
@@ -153,11 +156,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 
     <section class="card" style="--c:var(--purple)">
       <h2><span class="num">4</span>Pagamento</h2>
-      <div class="seg two" role="group" aria-label="Forma de pagamento">
-        <button type="button" data-pag="Pix" aria-pressed="true">Pix<small>papelemagia@icloud.com</small></button>
-        <button type="button" data-pag="Cartão de crédito" aria-pressed="false">Cartão de crédito<small>1x sem juros ou até 12x</small></button>
-      </div>
-      <p class="hint">Você só paga depois que a gente confirmar o valor final pelo WhatsApp. Como os produtos são personalizados, o pedido é confirmado com o pagamento integral, e a arte fica pronta em até 3 dias úteis.</p>
+      <div class="pix"><span>Chave Pix:</span><code>papelemagia@icloud.com</code><button type="button" class="btn small" data-copiar-pix>Copiar</button></div>
+      <p class="hint">O pagamento é por Pix. Quer pagar de outro jeito, como cartão de crédito? Fale com a gente pelo WhatsApp. Como os produtos são personalizados, o pedido é confirmado com o pagamento integral, e a arte fica pronta em até 3 dias úteis.</p>
       <label class="f">Observações <span class="opt">(opcional)</span><textarea id="obs" maxlength="1500" placeholder="Ex.: cores preferidas, personagem específico, prazo"></textarea></label>
       <label class="hp" aria-hidden="true">Deixe em branco<input type="text" id="site" tabindex="-1" autocomplete="off"></label>
     </section>
@@ -174,12 +174,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <h2 style="justify-content:center;font-size:26px">Pedido enviado! 🎉</h2>
     <p>Guarde o número do seu pedido:</p>
     <div class="proto" id="proto"></div>
-    <ol>
-      <li>A gente confere o pedido e manda pelo WhatsApp o valor final<span id="ok-frete"></span>.</li>
-      <li>Você paga por Pix ou cartão de crédito.</li>
-      <li>Em até 3 dias úteis após o pagamento, você recebe a arte para aprovar.</li>
-    </ol>
-    <div class="pix"><span>Chave Pix:</span><code>papelemagia@icloud.com</code><button type="button" class="btn small" id="copiar-pix">Copiar</button></div>
+    <div class="pagar" id="ok-pagar"></div>
+    <div class="pix"><span>Chave Pix:</span><code>papelemagia@icloud.com</code><button type="button" class="btn small" data-copiar-pix>Copiar</button></div>
+    <ol id="ok-passos"></ol>
+    <p class="hint" id="ok-outras"></p>
     <p style="margin-top:20px"><button type="button" class="btn" id="novo">Fazer outro pedido</button></p>
   </section>
 
@@ -242,6 +240,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   const promoAtiva = () => new Date() < FIM_PROMO;
   const CFG = window.PM_CONFIG || {};
   const RASCUNHO = "pm-formulario-rascunho";
+  // WhatsApp da loja só com números (ex.: "5511912345678"). Vazio: o texto pede para voltar à conversa.
+  const WHATSAPP_LOJA = "";
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -433,7 +433,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
         itens: Object.entries(k.itens).map(([id, q]) => ({ produto: id, qtd: q, ...(k.cores[id] ? { cor: k.cores[id] } : {}) })),
       })),
       entrega: st.entrega === "retirada" ? { tipo: "retirada" } : { tipo: st.entrega, cep: digits($("cep").value), endereco: end },
-      pagamento: st.pagamento,
+      pagamento: "Pix",
       obs: $("obs").value.trim(),
       estimativa: { subtotal: c.subtotal, desconto: c.desconto, total: c.total },
     };
@@ -461,14 +461,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   }
   function mostrarOk(proto) {
     $("proto").textContent = proto;
-    $("ok-frete").textContent = st.entrega === "sedex" ? ", já com o Sedex" : st.entrega === "uber" ? ", já com o Uber Moto" : "";
+    const c = calcular(), frete = st.entrega === "sedex" ? "Sedex" : st.entrega === "uber" ? "Uber Moto" : "";
+    $("ok-pagar").innerHTML = frete
+      ? `Produtos: <strong>${brl(c.total)}</strong><span class="hint">mais o ${frete}, que a gente manda pelo WhatsApp</span>`
+      : `Valor para pagar no Pix: <strong>${brl(c.total)}</strong>`;
+    $("ok-passos").innerHTML = (frete
+      ? [`A gente manda pelo WhatsApp o valor do ${frete}.`, "Você paga o total no Pix, na chave acima.", "Mande o comprovante pelo WhatsApp, com o número do pedido."]
+      : ["Pague no Pix, na chave acima.", "Mande o comprovante pelo WhatsApp, com o número do pedido."]
+    ).concat("Em até 3 dias úteis após o pagamento, você recebe a arte para aprovar.").map(t => `<li>${esc(t)}</li>`).join("");
+    $("ok-outras").innerHTML = "Quer pagar de outro jeito, como cartão de crédito? " + (WHATSAPP_LOJA
+      ? `<a href="https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent("Oi! Fiz o pedido " + proto + " pelo site e quero pagar com cartão.")}" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.`
+      : "Volte para a conversa com a gente no WhatsApp.");
     $("form").hidden = true; $("barra").hidden = true; $("ok").hidden = false;
     try { localStorage.removeItem(RASCUNHO); } catch (e) { /* ignora */ }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   $("enviar").onclick = enviar;
   $("form").onsubmit = e => { e.preventDefault(); enviar(); };
-  $("copiar-pix").onclick = async () => { try { await navigator.clipboard.writeText("papelemagia@icloud.com"); $("copiar-pix").textContent = "Copiado!"; } catch (e) { $("copiar-pix").textContent = "Copie acima"; } };
+  document.querySelectorAll("[data-copiar-pix]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText("papelemagia@icloud.com"); b.textContent = "Copiado!"; } catch (e) { b.textContent = "Copie ao lado"; } setTimeout(() => { b.textContent = "Copiar"; }, 2500); });
   $("novo").onclick = () => { st = { criancas: [novaCrianca()], entrega: "retirada", pagamento: "Pix" }; ["obs"].forEach(id => $(id).value = ""); $("ok").hidden = true; $("form").hidden = false; $("barra").hidden = false; iniciar(); window.scrollTo(0, 0); };
 
   function iniciar() {
