@@ -650,7 +650,8 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
     let h = `<section class="inbox" aria-label="Pedidos do formulário"><div class="inbox-h"><strong>${novas.length === 1 ? "1 pedido novo" : novas.length + " pedidos novos"} pelo formulário</strong><span class="hint">Confira e crie o pedido. Os preços vêm do catálogo do app.</span></div>`;
     novas.forEach(s => {
       const ent = ENT[s.entrega?.tipo]?.nome || "Retirar na loja";
-      h += `<div class="inbox-item"><div class="inbox-txt"><strong>${esc(s.responsavel)}</strong> <span class="hint">· ${esc(fmtPhone(s.telefone))} · ${esc(ent)} · ${esc(fmtDate(s.recebidoEm))} · protocolo ${esc(s.protocolo)}</span>
+      const pg = s.pagoOnline ? `<span class="paid">Pago ${brl(s.pagoOnline.valor)} (${esc(s.pagoOnline.forma)}) pelo Mercado Pago</span>` : s.cobranca ? `<span class="due">Ainda não pagou (${brl(s.cobranca.valor)})</span>` : "";
+      h += `<div class="inbox-item"><div class="inbox-txt"><strong>${esc(s.responsavel)}</strong> <span class="hint">· ${esc(fmtPhone(s.telefone))} · ${esc(ent)} · ${esc(fmtDate(s.recebidoEm))} · protocolo ${esc(s.protocolo)}</span>${pg ? `<div>${pg}</div>` : ""}
         ${resumoSolicitacao(s).map(l => `<div class="hint">${esc(l)}</div>`).join("")}${s.obs ? `<div class="hint"><em>Obs.: ${esc(s.obs)}</em></div>` : ""}</div>
         <div class="inbox-btns"><button class="btn small primary" data-importar="${esc(s.id)}">Criar pedido</button><button class="btn small" data-descartar="${esc(s.id)}">Descartar</button></div></div>`;
     });
@@ -674,13 +675,21 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
     const desconto = recebido < FIM_PROMO ? Math.round(sub * 0.10 * 100) / 100 : 0;
     const obs = [cores.join("; "), s.obs ? "Cliente: " + String(s.obs).slice(0, 1500) : "", desconto ? "10% de desconto da promoção até 31/12/2026" : ""].filter(Boolean).join(" · ");
     const texto = [`Pedido pelo formulário · protocolo ${s.protocolo} · ${recebido.toLocaleString("pt-BR")}`, `Responsável: ${s.responsavel} · ${fmtPhone(s.telefone)}${s.email ? " · " + s.email : ""}`, ...resumoSolicitacao(s), `Entrega: ${ENT[tipo].nome}${e.endereco ? " · " + e.endereco : ""}${e.cep ? " · CEP " + fmtCep(e.cep) : ""}`, `Pagamento preferido: ${s.pagamento || "não informado"}`, s.obs ? `Observações: ${s.obs}` : ""].filter(Boolean).join("\n");
-    return {
+    const p = {
       id: newId(), numero: null, status: "recebido", origem: "site", responsavel: String(s.responsavel || "").slice(0, 120), telefone: digits(s.telefone),
       obs, itens, desconto, pago: 0, formaPagamento: ["Pix", "Cartão de crédito"].includes(s.pagamento) ? s.pagamento : "",
       textoOriginal: texto, criadoEm: new Date().toISOString(), criancas: criancas.length ? criancas : [{ nome: "", tema: "", escola: "", serie: "" }],
       entrega: { tipo, frete: 0, endereco: tipo === "retirada" ? "" : String(e.endereco || "").slice(0, 300), cep: tipo === "sedex" ? digits(e.cep).slice(0, 8) : "", rastreio: "" },
       solicitacaoId: s.id, protocolo: s.protocolo,
     };
+    // Pagou pelo Mercado Pago no formulário: o pedido já nasce com o pagamento
+    if (s.pagoOnline && Number(s.pagoOnline.valor) > 0) {
+      const po = s.pagoOnline;
+      p.pago = Math.round(Number(po.valor) * 100) / 100; p.formaPagamento = po.forma || "Pix";
+      p.pagamentosOnline = [{ mpId: po.mpId, valor: p.pago, forma: p.formaPagamento, em: po.em, cobranca: po.cobranca }];
+      if (totais(p).saldo === 0) { p.status = "arte"; p.pagoEm = po.em || new Date().toISOString(); }
+    }
+    return p;
   }
   async function marcarSolicitacao(id, patch) {
     if (db) await db.collection("solicitacoes").doc(id).update(patch);
@@ -833,8 +842,11 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
       ${p.desconto ? `<div><span>Desconto</span><span>− ${brl(p.desconto)}</span></div>` : ""}
       <div class="big"><span>Total</span><span>${brl(t.total)}</span></div>
       <div><span>Pago${p.formaPagamento ? " (" + esc(p.formaPagamento) + ")" : ""}</span><span>${brl(t.pago)}</span></div>
-      <div>${t.saldo > 0 ? `<span class="due">Falta pagar</span><span class="due">${brl(t.saldo)}</span>` : `<span class="paid">Quitado</span><span></span>`}</div></div>
-      ${t.saldo > 0 ? `<div class="btns" style="justify-content:flex-end"><button class="btn small" id="quitar-pix">Pago no Pix</button><button class="btn small" id="quitar-cartao">Pago no cartão</button></div>` : ""}</section>`;
+      ${(p.pagamentosOnline || []).map(x => `<div class="hint"><span>Mercado Pago · ${esc(x.forma)} · ${esc(fmtDate(x.em))}</span><span>${brl(x.valor)}</span></div>`).join("")}
+      <div>${t.saldo > 0 ? `<span class="due">Falta pagar</span><span class="due">${brl(t.saldo)}</span>` : `<span class="paid">Quitado</span><span></span>`}</div>
+      </div>
+      ${t.saldo > 0 ? `<div class="btns" style="justify-content:flex-end"><button class="btn small" id="quitar-pix">Pago no Pix</button><button class="btn small" id="quitar-cartao">Pago no cartão</button>${db && db.rpc ? `<button class="btn small primary" id="link-pagamento">Link de pagamento de ${brl(t.saldo)}</button>` : ""}</div>` : ""}
+      <div id="link-box"></div></section>`;
     b += `<section class="sec"><h3>Mensagem para o cliente</h3><span class="hint">Etapa: ${esc(ST[p.status]?.nome || "")}</span><div class="msg" id="msg">${esc(msg)}</div>
       <div class="btns"><button class="btn" id="copiar">Copiar mensagem</button>${wa ? `<a class="btn primary" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir no WhatsApp</a>` : `<span class="hint">Cadastre o WhatsApp do cliente para abrir a conversa direto.</span>`}</div></section>`;
     if (p.textoOriginal) b += `<section class="sec"><h3>Mensagem original do cliente</h3><div class="msg">${esc(p.textoOriginal)}</div></section>`;
@@ -859,6 +871,26 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
       run(() => atualizarPedido(p.id, patch), p.status === "recebido" ? "Pagamento registrado. Arte em criação." : "Pagamento registrado").catch(() => {});
     };
     const qp = document.getElementById("quitar-pix"); if (qp) qp.onclick = quitar("Pix");
+    // Gera um link do Mercado Pago com o que falta pagar (frete, pedido do WhatsApp ou do balcão).
+    // Quando o cliente paga, o pedido é atualizado sozinho.
+    const lp = document.getElementById("link-pagamento");
+    if (lp) lp.onclick = async () => {
+      lp.disabled = true;
+      try {
+        const desc = `Papel & Magia, pedido nº ${p.numero}` + (t.pago > 0 && t.frete ? " (frete)" : "");
+        const cob = await db.rpc("criar_cobranca", { pedido_id: p.id, valor: t.saldo, descricao: desc });
+        const link = `${LINK_FORMULARIO}pagar.html?c=${cob}`;
+        const nome = (p.responsavel || "").split(" ")[0];
+        const txt = `Oi${nome ? ", " + nome : ""}! Segue o link para pagar ${brl(t.saldo)} do pedido nº ${p.numero} da Papel & Magia, por Pix ou cartão:\n${link}`;
+        document.getElementById("link-box").innerHTML = `<div class="msg" id="msg-link" style="margin-top:10px">${esc(txt)}</div>
+          <div class="btns"><button class="btn small" id="copiar-link">Copiar mensagem</button>${wa ? `<a class="btn small primary" href="https://wa.me/${wa}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ""}</div>
+          <span class="hint">Quando o cliente pagar, o valor entra sozinho em "Pago".</span>`;
+        document.getElementById("copiar-link").onclick = () => {
+          try { navigator.clipboard.writeText(txt).then(() => toast("Mensagem copiada"), () => toast("Selecione o texto e copie")); } catch (e) { toast("Selecione o texto e copie"); }
+        };
+        lp.hidden = true;
+      } catch (e) { toast("Não consegui gerar o link. Tente de novo."); lp.disabled = false; }
+    };
     const qc = document.getElementById("quitar-cartao"); if (qc) qc.onclick = quitar("Cartão de crédito");
     document.getElementById("copiar").onclick = () => {
       const sel = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("msg")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Texto selecionado. Use Copiar do seu aparelho."); };
@@ -1038,6 +1070,15 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
       lerCampos();
       const v = id => document.getElementById(id).value.trim();
       if (r.origem === "marketplace") r.marketplace = { plataforma: v("e-mkt"), pedido: v("e-mkt-ped").trim() }; else delete r.marketplace;
+      // Se um pagamento do Mercado Pago chegou enquanto o pedido estava aberto para edição, não perde ele
+      const atual = orig && state.pedidos.find(x => x.id === r.id);
+      const jaTinha = (orig && orig.pagamentosOnline || []).length;
+      if (atual && (atual.pagamentosOnline || []).length > jaTinha) {
+        const novos = atual.pagamentosOnline.slice(jaTinha);
+        r.pago = Math.round((r.pago + novos.reduce((a, x) => a + (Number(x.valor) || 0), 0)) * 100) / 100;
+        r.pagamentosOnline = atual.pagamentosOnline; r.formaPagamento = atual.formaPagamento || r.formaPagamento;
+        if (atual.pagoEm && !r.pagoEm) r.pagoEm = atual.pagoEm;
+      }
       r.responsavel = v("e-resp"); r.telefone = digits(v("e-tel")); r.formaPagamento = v("e-forma"); r.obs = v("e-obs");
       const novoStatus = v("e-status");
       if (novoStatus !== "recebido" && !r.pagoEm) r.pagoEm = new Date().toISOString();

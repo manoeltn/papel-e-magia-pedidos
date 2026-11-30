@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagamento · Papel &amp; Magia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF3D8B">
+<link rel="icon" href="../icons/favicon.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fontes/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fontes/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fontes/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fontes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fontes/nunito-latin-800-normal.woff2) format("woff2")}
+:root{
+  --pink:#FF3D8B;--blue:#1FA2FF;--yellow:#FFCB1F;--purple:#8B4DFF;--green:#1FC98B;--orange:#FF8A1F;
+  --ink:#2A1638;--muted:#6E5C7A;--line:#2A1638;--bg:#FFF4F8;--card:#FFFFFF;--soft:#FFE3EE;--err:#D7263D;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;
+  background-image:radial-gradient(circle at 8px 8px,#ffd3e4 2px,transparent 2.5px);background-size:28px 28px}
+h1,h2,h3,.fredoka{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.15;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+header.top{text-align:center;padding:18px 8px 6px}
+header.top img{width:84px;height:84px;border-radius:24px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);background:#fff}
+header.top .marca{font-family:Fredoka;font-weight:700;letter-spacing:.12em;color:var(--pink);margin-top:10px;font-size:15px}
+header.top h1{font-size:30px;margin-top:4px}
+header.top p{margin:8px auto 0;max-width:460px;color:var(--muted)}
+.promo{display:inline-block;margin-top:12px;background:var(--yellow);border:2.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;box-shadow:3px 3px 0 var(--line);transform:rotate(-1.5deg)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--c,var(--pink));padding:18px 16px;margin-top:22px}
+.card>h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card>h2 .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c,var(--pink));color:#fff;border:2.5px solid var(--line);font-size:17px;flex:none}
+.hint{color:var(--muted);font-size:14px}
+label.f{display:block;font-weight:700;font-size:14px;margin-top:12px}
+label.f .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=search],select,textarea{
+  display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:2px solid #CDBFD8;border-radius:12px;padding:11px 12px;outline:none;transition:border-color .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ffd3e4}
+.invalido{border-color:var(--err)!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid2 .full{grid-column:1/-1}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+.kid{border:2px dashed #CDBFD8;border-radius:18px;padding:4px 12px 14px;margin-top:14px;background:#FFFBFD}
+.kid-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.kid-h h3{font-size:19px;color:var(--purple)}
+.btn{font:inherit;font-weight:800;cursor:pointer;border:2.5px solid var(--line);border-radius:14px;padding:11px 16px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.primary{background:var(--pink);color:#fff}
+.btn.small{padding:6px 11px;font-size:14px;border-radius:11px;box-shadow:2px 2px 0 var(--line)}
+.btn.link{border:none;box-shadow:none;background:none;color:var(--err);padding:6px 4px;font-weight:700;text-decoration:underline}
+.btn:disabled{opacity:.6;cursor:wait}
+.add-kid{width:100%;margin-top:14px;background:var(--soft);border-style:dashed}
+.grupo{margin-top:16px}
+.grupo h4{font-family:Fredoka;font-weight:600;font-size:16px;margin:0 0 6px;color:var(--gc,var(--pink))}
+.prod{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1.5px solid #F1E6F5}
+.prod:first-of-type{border-top:none}
+.prod img{width:64px;height:64px;border-radius:14px;object-fit:cover;border:2px solid var(--line);background:#eee}
+.prod .nm{font-weight:800;line-height:1.2}
+.prod .ds{font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
+.prod .pr{font-family:Fredoka;font-weight:700;color:var(--blue);margin-top:3px}
+.prod .pr s{color:var(--muted);font-weight:600;font-size:13px;margin-right:4px}
+.prod.on{background:linear-gradient(90deg,#FFF0F6,transparent);border-radius:12px}
+.novo{display:inline-block;font-size:11px;font-family:Fredoka;font-weight:700;background:var(--green);color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.step{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.step button{width:36px;height:36px;border:none;background:#fff;font:700 20px/1 Fredoka;color:var(--ink);cursor:pointer}
+.step button:active{background:var(--soft)}
+.step output{min-width:24px;text-align:center;font-weight:800}
+.prod .extra{grid-column:2/-1}
+.prod .extra select{margin-top:2px;padding:8px 10px}
+.mostrar{margin-top:10px;width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:10px 6px;color:var(--ink);line-height:1.2}
+.seg button small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line)}
+.seg button[aria-pressed=true] small{color:#e8f6ff}
+.resumo{margin-top:6px}
+.resumo .l{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.resumo .l.it{font-size:14px;color:var(--muted)}
+.resumo .l.big{font-family:Fredoka;font-weight:700;font-size:22px;border-top:2px dashed #CDBFD8;margin-top:6px;padding-top:10px}
+.resumo .l.desc{color:var(--green);font-weight:800}
+.vazio{color:var(--muted);text-align:center;padding:8px}
+.aviso{background:#FFF7D6;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;margin-top:12px}
+.erro{background:#FFE5E8;border-color:var(--err);color:#8a1020}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2.5px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.barra .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.barra .tt{flex:1;line-height:1.15}
+.barra .tt span{display:block;font-size:13px;color:var(--muted)}
+.barra .tt strong{font-family:Fredoka;font-size:21px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.ok{text-align:center}
+.ok .proto{display:inline-block;font-family:Fredoka;font-size:30px;letter-spacing:.12em;background:var(--yellow);border:2.5px solid var(--line);border-radius:16px;padding:6px 18px;margin:10px 0;box-shadow:4px 4px 0 var(--line)}
+.ok ol{text-align:left;padding-left:22px}
+.ok li{margin:8px 0}
+.pix{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pix code{font:800 16px Nunito;background:var(--soft);border-radius:10px;padding:6px 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.valor{font-family:Fredoka;font-weight:700;font-size:40px;color:var(--ink);margin:6px 0 2px}
+.desc-c{color:var(--muted);font-size:14px}
+.botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.botoes .btn{padding:14px 8px;font-size:16px}
+.botoes .btn small{display:block;font-weight:400;font-size:12px;margin-top:2px}
+.botoes .btn.primary small{color:#ffe3ee}
+@media (max-width:380px){.botoes{grid-template-columns:1fr}}
+.qr{display:block;width:220px;height:220px;margin:12px auto 6px;border:2.5px solid var(--line);border-radius:16px;background:#fff;padding:6px;image-rendering:pixelated}
+.copia{font:13px/1.3 ui-monospace,monospace;word-break:break-all;background:var(--soft);border-radius:12px;padding:10px;text-align:left;max-height:84px;overflow:auto}
+.espera{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-weight:700;margin-top:12px}
+.espera i{width:12px;height:12px;border-radius:50%;background:var(--pink);animation:pulsa 1.2s infinite}
+@keyframes pulsa{0%,100%{opacity:.25}50%{opacity:1}}
+.pago-ico{font-size:54px;line-height:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="fotos/logo.png" alt="Papel &amp; Magia">
+    <h1 id="titulo">Pagamento</h1>
+  </header>
+
+  <section class="card ok" id="carregando" style="--c:var(--blue)"><p class="espera"><i></i>Carregando…</p></section>
+
+  <section class="card ok" id="falha" hidden style="--c:var(--orange)">
+    <h2 style="justify-content:center">Não deu para abrir o pagamento</h2>
+    <p id="falha-msg"></p>
+    <p>Se preferir, pague pelo Pix da loja e mande o comprovante pelo WhatsApp:</p>
+    <div class="pix"><span>Chave Pix:</span><code>papelemagia@icloud.com</code><button type="button" class="btn small" data-copiar="papelemagia@icloud.com">Copiar</button></div>
+    <p style="margin-top:16px"><button type="button" class="btn small" id="tentar">Tentar de novo</button></p>
+  </section>
+
+  <section class="card ok" id="cobranca" hidden style="--c:var(--pink)">
+    <div id="novo-pedido" hidden>
+      <p style="margin:0">Pedido enviado! Guarde o número do seu pedido:</p>
+      <div class="proto" id="proto"></div>
+    </div>
+    <p style="margin:6px 0 0" id="ola"></p>
+    <div class="valor" id="valor"></div>
+    <div class="desc-c" id="descricao"></div>
+    <p class="hint" id="frete-aviso" hidden>O frete não está neste valor: a gente manda pelo WhatsApp o valor do Sedex ou do Uber Moto, com um link para pagar.</p>
+
+    <div id="escolha">
+      <label class="f" id="email-wrap" hidden style="text-align:left">Seu e-mail <span class="opt">(o Mercado Pago pede para gerar o Pix)</span><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120"></label>
+      <div class="botoes">
+        <button type="button" class="btn primary" id="btn-pix">Pagar com Pix<small>Aprovação na hora</small></button>
+        <button type="button" class="btn" id="btn-cartao">Pagar com cartão<small>1x ou em até 12x</small></button>
+      </div>
+      <p class="hint">Pagamento seguro pelo Mercado Pago. Como os produtos são personalizados, o pedido é confirmado com o pagamento integral, e a arte fica pronta em até 3 dias úteis.</p>
+    </div>
+
+    <div id="pix" hidden>
+      <p style="margin:14px 0 0"><strong>Abra o app do seu banco e pague com o QR Code</strong><br><span class="hint">ou use o Pix copia e cola</span></p>
+      <img class="qr" id="qr" alt="QR Code do Pix">
+      <div class="copia" id="copia"></div>
+      <p><button type="button" class="btn primary" id="copiar-pix">Copiar código Pix</button></p>
+      <p class="espera"><i></i>Esperando o pagamento…</p>
+      <p class="hint" id="pix-validade"></p>
+      <p><button type="button" class="btn link" style="color:var(--muted)" id="voltar">Prefiro pagar com cartão</button></p>
+    </div>
+
+    <div id="msg" class="aviso erro" role="alert" hidden></div>
+  </section>
+
+  <section class="card ok" id="pago" hidden style="--c:var(--green)">
+    <div class="pago-ico">🎉</div>
+    <h2 style="justify-content:center;font-size:26px;margin-top:6px">Pagamento confirmado!</h2>
+    <p id="pago-txt"></p>
+    <ol>
+      <li>Em até 3 dias úteis, você recebe pelo WhatsApp a arte para aprovar.</li>
+      <li>Depois da aprovação, a gente produz e avisa quando estiver pronto.</li>
+    </ol>
+    <p class="hint">Pode fechar esta página.</p>
+  </section>
+
+  <footer>Papel &amp; Magia · Rua Tabor, 456 · São Paulo<br>Instagram @_papelemagia_</footer>
+</div>
+
+<script src="../config.js"></script>
+<script>
+(function () {
+  "use strict";
+  const CFG = window.PM_CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const brl = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const q = new URLSearchParams(location.search);
+  const COB = (q.get("c") || "").toLowerCase();
+  const NOVO = q.get("novo") === "1";
+  // Quando volta do Mercado Pago depois do cartão, a URL traz o número do pagamento
+  const PAG_VOLTA = q.get("payment_id") || q.get("collection_id") || "";
+  let dados = null, timer = null, inicioEspera = 0;
+
+  function mostrar(qual) { ["carregando", "falha", "cobranca", "pago"].forEach(id => $(id).hidden = id !== qual); }
+  function falha(msg) { $("falha-msg").textContent = msg; $("titulo").textContent = "Pagamento"; mostrar("falha"); }
+  function erro(msg) { $("msg").textContent = msg; $("msg").hidden = !msg; }
+
+  async function chamar(acao, extra) {
+    const r = await fetch(CFG.url + "/functions/v1/mercado-pago", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: CFG.chave },
+      body: JSON.stringify({ acao, cobranca: COB, ...(extra || {}) }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.erro || "Não foi possível falar com o servidor agora."); e.status = r.status; throw e; }
+    return j;
+  }
+
+  function desenhar(d) {
+    dados = d;
+    if (d.status === "pago") {
+      pararEspera();
+      $("titulo").textContent = "Tudo certo!";
+      $("pago-txt").textContent = `Recebemos ${brl(d.valor)}${d.protocolo ? " do pedido " + d.protocolo : ""}. Obrigado${d.nome ? ", " + d.nome : ""}!`;
+      mostrar("pago");
+      return;
+    }
+    $("titulo").textContent = NOVO ? "Falta só pagar" : "Pagamento";
+    $("novo-pedido").hidden = !NOVO;
+    $("proto").textContent = d.protocolo || "";
+    $("ola").textContent = d.nome ? `Oi, ${d.nome}! O valor a pagar é` : "Valor a pagar";
+    $("valor").textContent = brl(d.valor);
+    $("descricao").textContent = d.descricao || "";
+    $("frete-aviso").hidden = !/sem o frete/.test(d.descricao || "");
+    $("email-wrap").hidden = !!d.temEmail;
+    if (d.pix) {
+      $("escolha").hidden = true; $("pix").hidden = false;
+      $("qr").src = "data:image/png;base64," + d.pix.qr;
+      $("copia").textContent = d.pix.copia;
+      $("pix-validade").textContent = "Este Pix vale até " + new Date(d.pix.expira).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + ".";
+      esperar();
+    } else { $("escolha").hidden = false; $("pix").hidden = true; }
+    mostrar("cobranca");
+  }
+
+  // Confere o pagamento a cada 5 segundos enquanto o Pix está na tela (por até 30 minutos)
+  function esperar() {
+    if (timer) return;
+    inicioEspera = Date.now();
+    const passo = async () => {
+      timer = null;
+      if (Date.now() - inicioEspera > 30 * 60 * 1000) return;
+      if (document.visibilityState === "visible") { try { desenhar(await chamar("status")); } catch (e) { /* tenta de novo */ } }
+      if (dados && dados.status !== "pago" && !timer) timer = setTimeout(passo, 5000);
+    };
+    timer = setTimeout(passo, 5000);
+  }
+  function pararEspera() { if (timer) clearTimeout(timer); timer = null; }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && dados && dados.pix && dados.status !== "pago") { pararEspera(); esperar(); chamar("status").then(desenhar).catch(() => {}); } });
+
+  $("btn-pix").onclick = async () => {
+    erro("");
+    const email = $("email").value.trim();
+    if (!dados.temEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("email").classList.add("invalido"); $("email").focus(); return erro("Informe seu e-mail para gerar o Pix."); }
+    const b = $("btn-pix"); b.disabled = true; b.firstChild.textContent = "Gerando o Pix…";
+    try { desenhar(await chamar("pix", { email })); $("pix").scrollIntoView({ block: "start", behavior: "smooth" }); }
+    catch (e) { erro(e.message); }
+    finally { b.disabled = false; b.firstChild.textContent = "Pagar com Pix"; }
+  };
+  $("email").addEventListener("input", () => $("email").classList.remove("invalido"));
+  $("btn-cartao").onclick = $("voltar").onclick = async () => {
+    erro("");
+    const b = $("btn-cartao"); b.disabled = true; b.firstChild.textContent = "Abrindo…";
+    try { const d = await chamar("cartao"); if (d.link) location.href = d.link; else desenhar(d); }
+    catch (e) { erro(e.message); b.disabled = false; b.firstChild.textContent = "Pagar com cartão"; }
+  };
+  $("copiar-pix").onclick = () => copiar(dados && dados.pix ? dados.pix.copia : "", $("copiar-pix"), "Copiar código Pix");
+  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = () => copiar(b.dataset.copiar, b, "Copiar"));
+  async function copiar(txt, b, rotulo) {
+    try { await navigator.clipboard.writeText(txt); b.textContent = "Copiado!"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("copia")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecionado: copie"; }
+    setTimeout(() => { b.textContent = rotulo; }, 2500);
+  }
+  $("tentar").onclick = iniciar;
+
+  async function iniciar() {
+    mostrar("carregando");
+    if (!/^[0-9a-f]{36}$/.test(COB)) return falha("Este link de pagamento está incompleto. Confira se copiou o link inteiro.");
+    if (!CFG.url) return falha("O pagamento está fora do ar agora.");
+    try { desenhar(await chamar(PAG_VOLTA ? "status" : "ver", PAG_VOLTA ? { pagamento: PAG_VOLTA } : {})); }
+    catch (e) { falha(e.status === 404 ? "Este link de pagamento não existe. Confira se copiou o link inteiro." : e.message); }
+    // Depois do cartão o aviso do Mercado Pago pode chegar alguns segundos depois
+    if (PAG_VOLTA && dados && dados.status !== "pago") esperar();
+  }
+  iniciar();
+})();
+</script>
+</body>
+</html>

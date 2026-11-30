@@ -111,7 +111,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   <header class="top">
     <img src="fotos/logo.png" alt="Papel &amp; Magia">
     <h1>Faça seu pedido</h1>
-    <p>Volta às Aulas 2027. Escolha os produtos de cada criança, e a gente confirma tudo com você pelo WhatsApp antes do pagamento.</p>
+    <p>Volta às Aulas 2027. Escolha os produtos de cada criança, envie o pedido e pague na hora por Pix ou cartão.</p>
     <div class="promo" id="promo" hidden>10% OFF em pedidos até 31/12/2026</div>
   </header>
 
@@ -128,7 +128,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
       <label class="f">Nome do responsável<input type="text" id="resp" autocomplete="name" required maxlength="120"></label>
       <div class="grid2">
         <label class="f">WhatsApp com DDD<input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 98765-4321" required></label>
-        <label class="f">E-mail <span class="opt">(opcional)</span><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120"></label>
+        <label class="f">E-mail <span class="opt">(para o Pix)</span><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120"></label>
       </div>
     </section>
 
@@ -154,10 +154,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <section class="card" style="--c:var(--purple)">
       <h2><span class="num">4</span>Pagamento</h2>
       <div class="seg two" role="group" aria-label="Forma de pagamento">
-        <button type="button" data-pag="Pix" aria-pressed="true">Pix<small>papelemagia@icloud.com</small></button>
-        <button type="button" data-pag="Cartão de crédito" aria-pressed="false">Cartão de crédito<small>1x sem juros ou até 12x</small></button>
+        <button type="button" data-pag="Pix" aria-pressed="true">Pix<small>Aprovação na hora</small></button>
+        <button type="button" data-pag="Cartão de crédito" aria-pressed="false">Cartão de crédito<small>1x ou em até 12x</small></button>
       </div>
-      <p class="hint">Você só paga depois que a gente confirmar o valor final pelo WhatsApp. Como os produtos são personalizados, o pedido é confirmado com o pagamento integral, e a arte fica pronta em até 3 dias úteis.</p>
+      <p class="hint">Depois de enviar, você paga pelo Mercado Pago, com segurança. Como os produtos são personalizados, o pedido é confirmado com o pagamento integral, e a arte fica pronta em até 3 dias úteis.</p>
       <label class="f">Observações <span class="opt">(opcional)</span><textarea id="obs" maxlength="1500" placeholder="Ex.: cores preferidas, personagem específico, prazo"></textarea></label>
       <label class="hp" aria-hidden="true">Deixe em branco<input type="text" id="site" tabindex="-1" autocomplete="off"></label>
     </section>
@@ -189,7 +189,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 <div class="barra" id="barra">
   <div class="in">
     <div class="tt"><span id="barra-qtd">Nenhum produto ainda</span><strong id="barra-total">R$ 0,00</strong></div>
-    <button type="button" class="btn primary" id="enviar">Enviar pedido</button>
+    <button type="button" class="btn primary" id="enviar">Enviar e pagar</button>
   </div>
 </div>
 
@@ -340,7 +340,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     document.querySelectorAll("[data-ent]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ent === st.entrega));
     $("ent-campos").hidden = st.entrega === "retirada";
     $("ret-hint").hidden = st.entrega !== "retirada";
-    $("ent-hint").textContent = st.entrega === "sedex" ? "O valor do Sedex é calculado pelo CEP e pelos produtos, e a gente envia junto com o valor final." : "O valor do Uber Moto depende da distância, e a gente envia junto com o valor final.";
+    $("ent-hint").textContent = st.entrega === "sedex" ? "Agora você paga só os produtos. O Sedex é calculado pelo CEP, e a gente manda pelo WhatsApp um link para pagar o frete." : "Agora você paga só os produtos. O Uber Moto depende da distância, e a gente manda pelo WhatsApp um link para pagar o frete.";
   }
   document.querySelectorAll("[data-ent]").forEach(b => b.onclick = () => { st.entrega = b.dataset.ent; desenharEntrega(); atualizar(); });
   document.querySelectorAll("[data-pag]").forEach(b => b.onclick = () => { st.pagamento = b.dataset.pag; document.querySelectorAll("[data-pag]").forEach(x => x.setAttribute("aria-pressed", x === b)); salvarRascunho(); });
@@ -384,7 +384,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
       `<div class="l"><span>Produtos</span><span>${brl(c.subtotal)}</span></div>` +
       (c.desconto ? `<div class="l desc"><span>10% OFF até 31/12/2026</span><span>− ${brl(c.desconto)}</span></div>` : "") +
       `<div class="l big"><span>Total</span><span>${brl(c.total)}</span></div>` +
-      (st.entrega !== "retirada" ? `<div class="hint">${st.entrega === "sedex" ? "Mais o Sedex" : "Mais o Uber Moto"}, que a gente informa pelo WhatsApp.</div>` : "");
+      (st.entrega !== "retirada" ? `<div class="hint">${st.entrega === "sedex" ? "Mais o Sedex" : "Mais o Uber Moto"}, que você paga depois por um link que a gente manda pelo WhatsApp.</div>` : "");
     $("barra-qtd").textContent = c.qtd ? `${c.qtd} ${c.qtd === 1 ? "produto" : "produtos"}${c.desconto ? " · com 10% OFF" : ""}` : "Nenhum produto ainda";
     $("barra-total").textContent = brl(c.total);
     salvarRascunho();
@@ -446,18 +446,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     if (!CFG.url || !CFG.chave) return erro("O formulário está fora do ar agora. Mande o pedido pelo WhatsApp, por favor.");
     enviando = true; $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
     try {
-      const r = await fetch(CFG.url + "/rest/v1/rpc/enviar_pedido", {
+      const r = await fetch(CFG.url + "/rest/v1/rpc/enviar_pedido_com_pagamento", {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: CFG.chave },
         body: JSON.stringify({ dados: montarPedido() }),
       });
       const j = await r.json().catch(() => null);
       if (!r.ok) throw new Error((j && j.message) || "erro");
-      mostrarOk(String(j));
+      if (j && j.cobranca) {
+        // Vai para a página de pagamento (Pix ou cartão pelo Mercado Pago)
+        try { localStorage.removeItem(RASCUNHO); } catch (e) { /* ignora */ }
+        location.href = "pagar.html?novo=1&c=" + encodeURIComponent(j.cobranca);
+        return;
+      }
+      mostrarOk(String(j && j.protocolo || j));
     } catch (e) {
       const m = e && e.message && !/fetch|network|erro|load/i.test(e.message) ? e.message : "";
       erro(navigator.onLine === false ? "Sem internet. Conecte-se e toque em Enviar de novo; seu pedido continua aqui." : (m ? m + "." : "Não foi possível enviar agora. Tente de novo em instantes; seu pedido continua aqui."));
-    } finally { enviando = false; $("enviar").disabled = false; $("enviar").textContent = "Enviar pedido"; }
+    } finally { enviando = false; $("enviar").disabled = false; $("enviar").textContent = "Enviar e pagar"; }
   }
   function mostrarOk(proto) {
     $("proto").textContent = proto;
