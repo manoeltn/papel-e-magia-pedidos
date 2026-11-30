@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faça seu pedido · Papel &amp; Magia</title>
+<meta name="description" content="Pedido de produtos personalizados Volta às Aulas 2027 da Papel & Magia.">
+<meta name="theme-color" content="#FF3D8B">
+<meta property="og:title" content="Faça seu pedido · Papel & Magia">
+<meta property="og:description" content="Etiquetas, squeeze, agenda, kit higiene e muito mais, personalizados com o nome e o tema da criança.">
+<meta property="og:image" content="fotos/completo.jpg">
+<link rel="icon" href="../icons/favicon.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fontes/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fontes/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fontes/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fontes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fontes/nunito-latin-800-normal.woff2) format("woff2")}
+:root{
+  --pink:#FF3D8B;--blue:#1FA2FF;--yellow:#FFCB1F;--purple:#8B4DFF;--green:#1FC98B;--orange:#FF8A1F;
+  --ink:#2A1638;--muted:#6E5C7A;--line:#2A1638;--bg:#FFF4F8;--card:#FFFFFF;--soft:#FFE3EE;--err:#D7263D;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;
+  background-image:radial-gradient(circle at 8px 8px,#ffd3e4 2px,transparent 2.5px);background-size:28px 28px}
+h1,h2,h3,.fredoka{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.15;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+header.top{text-align:center;padding:18px 8px 6px}
+header.top img{width:84px;height:84px;border-radius:24px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);background:#fff}
+header.top .marca{font-family:Fredoka;font-weight:700;letter-spacing:.12em;color:var(--pink);margin-top:10px;font-size:15px}
+header.top h1{font-size:30px;margin-top:4px}
+header.top p{margin:8px auto 0;max-width:460px;color:var(--muted)}
+.promo{display:inline-block;margin-top:12px;background:var(--yellow);border:2.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;box-shadow:3px 3px 0 var(--line);transform:rotate(-1.5deg)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--c,var(--pink));padding:18px 16px;margin-top:22px}
+.card>h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card>h2 .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c,var(--pink));color:#fff;border:2.5px solid var(--line);font-size:17px;flex:none}
+.hint{color:var(--muted);font-size:14px}
+label.f{display:block;font-weight:700;font-size:14px;margin-top:12px}
+label.f .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=search],select,textarea{
+  display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:2px solid #CDBFD8;border-radius:12px;padding:11px 12px;outline:none;transition:border-color .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ffd3e4}
+.invalido{border-color:var(--err)!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid2 .full{grid-column:1/-1}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+.kid{border:2px dashed #CDBFD8;border-radius:18px;padding:4px 12px 14px;margin-top:14px;background:#FFFBFD}
+.kid-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.kid-h h3{font-size:19px;color:var(--purple)}
+.btn{font:inherit;font-weight:800;cursor:pointer;border:2.5px solid var(--line);border-radius:14px;padding:11px 16px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.primary{background:var(--pink);color:#fff}
+.btn.small{padding:6px 11px;font-size:14px;border-radius:11px;box-shadow:2px 2px 0 var(--line)}
+.btn.link{border:none;box-shadow:none;background:none;color:var(--err);padding:6px 4px;font-weight:700;text-decoration:underline}
+.btn:disabled{opacity:.6;cursor:wait}
+.add-kid{width:100%;margin-top:14px;background:var(--soft);border-style:dashed}
+.grupo{margin-top:16px}
+.grupo h4{font-family:Fredoka;font-weight:600;font-size:16px;margin:0 0 6px;color:var(--gc,var(--pink))}
+.prod{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1.5px solid #F1E6F5}
+.prod:first-of-type{border-top:none}
+.prod img{width:64px;height:64px;border-radius:14px;object-fit:cover;border:2px solid var(--line);background:#eee}
+.prod .nm{font-weight:800;line-height:1.2}
+.prod .ds{font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
+.prod .pr{font-family:Fredoka;font-weight:700;color:var(--blue);margin-top:3px}
+.prod .pr s{color:var(--muted);font-weight:600;font-size:13px;margin-right:4px}
+.prod.on{background:linear-gradient(90deg,#FFF0F6,transparent);border-radius:12px}
+.novo{display:inline-block;font-size:11px;font-family:Fredoka;font-weight:700;background:var(--green);color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.step{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.step button{width:36px;height:36px;border:none;background:#fff;font:700 20px/1 Fredoka;color:var(--ink);cursor:pointer}
+.step button:active{background:var(--soft)}
+.step output{min-width:24px;text-align:center;font-weight:800}
+.prod .extra{grid-column:2/-1}
+.prod .extra select{margin-top:2px;padding:8px 10px}
+.mostrar{margin-top:10px;width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:10px 6px;color:var(--ink);line-height:1.2}
+.seg button small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line)}
+.seg button[aria-pressed=true] small{color:#e8f6ff}
+.resumo{margin-top:6px}
+.resumo .l{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.resumo .l.it{font-size:14px;color:var(--muted)}
+.resumo .l.big{font-family:Fredoka;font-weight:700;font-size:22px;border-top:2px dashed #CDBFD8;margin-top:6px;padding-top:10px}
+.resumo .l.desc{color:var(--green);font-weight:800}
+.vazio{color:var(--muted);text-align:center;padding:8px}
+.aviso{background:#FFF7D6;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;margin-top:12px}
+.erro{background:#FFE5E8;border-color:var(--err);color:#8a1020}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2.5px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.barra .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.barra .tt{flex:1;line-height:1.15}
+.barra .tt span{display:block;font-size:13px;color:var(--muted)}
+.barra .tt strong{font-family:Fredoka;font-size:21px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.ok{text-align:center}
+.ok .proto{display:inline-block;font-family:Fredoka;font-size:30px;letter-spacing:.12em;background:var(--yellow);border:2.5px solid var(--line);border-radius:16px;padding:6px 18px;margin:10px 0;box-shadow:4px 4px 0 var(--line)}
+.ok ol{text-align:left;padding-left:22px}
+.ok li{margin:8px 0}
+.pix{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pix code{font:800 16px Nunito;background:var(--soft);border-radius:10px;padding:6px 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="top">
+    <img src="fotos/logo.png" alt="Papel &amp; Magia">
+    <h1>Faça seu pedido</h1>
+    <p>Volta às Aulas 2027. Escolha os produtos de cada criança, e a gente confirma tudo com você pelo WhatsApp antes do pagamento.</p>
+    <div class="promo" id="promo" hidden>10% OFF em pedidos até 31/12/2026</div>
+  </header>
+
+  <form id="form" novalidate>
+    <section class="card" style="--c:var(--pink)">
+      <h2><span class="num">1</span>Crianças e produtos</h2>
+      <p class="hint" style="margin:0">Irmãos podem ir no mesmo pedido: é só adicionar outra criança.</p>
+      <div id="kids"></div>
+      <button type="button" class="btn add-kid" id="add-kid">+ Adicionar irmão ou irmã</button>
+    </section>
+
+    <section class="card" style="--c:var(--blue)">
+      <h2><span class="num">2</span>Seus dados</h2>
+      <label class="f">Nome do responsável<input type="text" id="resp" autocomplete="name" required maxlength="120"></label>
+      <div class="grid2">
+        <label class="f">WhatsApp com DDD<input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 98765-4321" required></label>
+        <label class="f">E-mail <span class="opt">(opcional)</span><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120"></label>
+      </div>
+    </section>
+
+    <section class="card" style="--c:var(--green)">
+      <h2><span class="num">3</span>Entrega</h2>
+      <div class="seg" role="group" aria-label="Forma de entrega">
+        <button type="button" data-ent="retirada" aria-pressed="true">Retirar na loja<small>Rua Tabor, 456</small></button>
+        <button type="button" data-ent="sedex" aria-pressed="false">Sedex<small>Todo o Brasil</small></button>
+        <button type="button" data-ent="uber" aria-pressed="false">Uber Moto<small>Em São Paulo</small></button>
+      </div>
+      <div id="ent-campos" hidden>
+        <div class="grid2">
+          <label class="f">CEP<input type="text" id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+          <label class="f">Número<input type="text" id="numero" autocomplete="address-line2" maxlength="20"></label>
+          <label class="f full">Rua, bairro e cidade<input type="text" id="rua" autocomplete="address-line1" maxlength="200"></label>
+          <label class="f full">Complemento <span class="opt">(opcional)</span><input type="text" id="compl" maxlength="80" placeholder="Apto, bloco, referência"></label>
+        </div>
+        <p class="hint" id="ent-hint"></p>
+      </div>
+      <p class="hint" id="ret-hint">Retirada na loja da Rua Tabor, 456. A gente avisa pelo WhatsApp quando estiver pronto.</p>
+    </section>
+
+    <section class="card" style="--c:var(--purple)">
+      <h2><span class="num">4</span>Pagamento</h2>
+      <div class="seg two" role="group" aria-label="Forma de pagamento">
+        <button type="button" data-pag="Pix" aria-pressed="true">Pix<small>papelemagia@icloud.com</small></button>
+        <button type="button" data-pag="Cartão de crédito" aria-pressed="false">Cartão de crédito<small>1x sem juros ou até 12x</small></button>
+      </div>
+      <p class="hint">Você só paga depois que a gente confirmar o valor final pelo WhatsApp. Como os produtos são personalizados, o pedido é confirmado com o pagamento integral, e a arte fica pronta em até 3 dias úteis.</p>
+      <label class="f">Observações <span class="opt">(opcional)</span><textarea id="obs" maxlength="1500" placeholder="Ex.: cores preferidas, personagem específico, prazo"></textarea></label>
+      <label class="hp" aria-hidden="true">Deixe em branco<input type="text" id="site" tabindex="-1" autocomplete="off"></label>
+    </section>
+
+    <section class="card" style="--c:var(--yellow)">
+      <h2><span class="num">5</span>Resumo</h2>
+      <div class="resumo" id="resumo"></div>
+      <div id="msg" class="aviso erro" role="alert" hidden></div>
+      <p class="hint">Seus dados são usados só para este pedido. Os temas podem ser qualquer personagem ou estilo; depois que você aprovar a arte, ela não pode mais ser alterada.</p>
+    </section>
+  </form>
+
+  <section class="card ok" id="ok" hidden style="--c:var(--green)">
+    <h2 style="justify-content:center;font-size:26px">Pedido enviado! 🎉</h2>
+    <p>Guarde o número do seu pedido:</p>
+    <div class="proto" id="proto"></div>
+    <ol>
+      <li>A gente confere o pedido e manda pelo WhatsApp o valor final<span id="ok-frete"></span>.</li>
+      <li>Você paga por Pix ou cartão de crédito.</li>
+      <li>Em até 3 dias úteis após o pagamento, você recebe a arte para aprovar.</li>
+    </ol>
+    <div class="pix"><span>Chave Pix:</span><code>papelemagia@icloud.com</code><button type="button" class="btn small" id="copiar-pix">Copiar</button></div>
+    <p style="margin-top:20px"><button type="button" class="btn" id="novo">Fazer outro pedido</button></p>
+  </section>
+
+  <footer>Papel &amp; Magia · Rua Tabor, 456 · São Paulo<br>Instagram @_papelemagia_</footer>
+</div>
+
+<div class="barra" id="barra">
+  <div class="in">
+    <div class="tt"><span id="barra-qtd">Nenhum produto ainda</span><strong id="barra-total">R$ 0,00</strong></div>
+    <button type="button" class="btn primary" id="enviar">Enviar pedido</button>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script>
+(function () {
+  "use strict";
+  // Catálogo Volta às Aulas 2027 (aprovado em 29/11/2026). Os ids são os mesmos do app de pedidos.
+  const GRUPOS = [
+    { nome: "Kit Completo", cor: "var(--purple)", itens: [
+      { id: "kit-completo", nome: "Kit Volta às Aulas Completo", ds: "Agenda 2027 (2 dias por página), Etiquetas Vinil Kit G, squeeze, tag em PVC e kit higiene, tudo no mesmo tema. De R$ 315,50.", preco: 265.00, foto: "completo", cor: true, novo: true },
+    ]},
+    { nome: "Etiquetas Glossy", cor: "var(--pink)", itens: [
+      { id: "glossy-p", nome: "Glossy Kit P", ds: "50 etiquetas resistentes à água", preco: 35.90, foto: "glossy" },
+      { id: "glossy-m", nome: "Glossy Kit M", ds: "120 etiquetas resistentes à água", preco: 63.90, foto: "glossy" },
+      { id: "glossy-g", nome: "Glossy Kit G", ds: "194 etiquetas resistentes à água", preco: 79.90, foto: "glossy" },
+    ]},
+    { nome: "Etiquetas Vinil", cor: "var(--blue)", itens: [
+      { id: "vinil-p", nome: "Vinil Kit P", ds: "50 etiquetas à prova d'água", preco: 40.00, foto: "vinil" },
+      { id: "vinil-m", nome: "Vinil Kit M", ds: "120 etiquetas à prova d'água", preco: 69.90, foto: "vinil" },
+      { id: "vinil-g", nome: "Vinil Kit G", ds: "194 etiquetas à prova d'água", preco: 89.90, foto: "vinil" },
+    ]},
+    { nome: "Termocolantes e tags", cor: "var(--green)", itens: [
+      { id: "termo", nome: "Etiquetas termocolantes", ds: "50 etiquetas 4x1 cm para roupas e uniformes", preco: 55.90, foto: "termo" },
+      { id: "tag", nome: "Tag de identificação", ds: "Papel matte plastificado, com corrente bolinha", preco: 12.90, foto: "tag" },
+      { id: "tag-pvc", nome: "Tag de identificação em PVC", ds: "Mais resistente, com corrente bolinha", preco: 15.90, foto: "tagpvc", novo: true },
+    ]},
+    { nome: "Squeeze", cor: "var(--blue)", itens: [
+      { id: "squeeze", nome: "Squeeze de alumínio 500 ml", ds: "Personalizado com nome e tema", preco: 79.90, foto: "squeeze" },
+      { id: "squeeze-bico", nome: "Squeeze com bico automático", ds: "500 ml, personalizado com nome e tema", preco: 89.90, foto: "squeeze-bico" },
+    ]},
+    { nome: "Agenda e papelaria", cor: "var(--pink)", itens: [
+      { id: "agenda", nome: "Agenda 2027, 2 dias por página", ds: "Personalizada com nome e tema", preco: 69.90, foto: "agenda" },
+      { id: "agenda-1dia", nome: "Agenda 2027, 1 dia por página", ds: "Personalizada com nome e tema", preco: 89.90, foto: "agenda" },
+      { id: "kit-fofa", nome: "Kit Papelaria Fofa", ds: "Bloco, canetas, borrachas, marca-textos, lapiseira, apontador e lápis", preco: 69.90, foto: "papelaria" },
+    ]},
+    { nome: "Chaveiros", cor: "var(--orange)", itens: [
+      { id: "chaveiro", nome: "Chaveiro acrílico", ds: "4 cm, com adesivo vinil", preco: 9.50, foto: "chaveiro" },
+      { id: "tabuada", nome: "Chaveiro Tabuada", ds: "7x3,5 cm, tabuada do 1 ao 10", preco: 24.90, foto: "tabuada" },
+      { id: "alfabeto", nome: "Chaveiro Alfabeto", ds: "7x3,5 cm, com o alfabeto", preco: 24.90, foto: "alfabeto", novo: true },
+    ]},
+    { nome: "Kit Higiene e toalha", cor: "var(--purple)", itens: [
+      { id: "kit-higiene", nome: "Kit Higiene", ds: "Estojo e toalha personalizados, com escova e pasta de dente", preco: 59.90, foto: "higiene", cor: true, novo: true },
+      { id: "toalha", nome: "Toalha personalizada", ds: "Toalhinha com nome e tema", preco: 29.90, foto: "toalha", novo: true },
+    ]},
+  ];
+  const PRODUTOS = Object.fromEntries(GRUPOS.flatMap(g => g.itens).map(p => [p.id, p]));
+  const CORES = ["Azul", "Verde", "Rosa", "Roxo"];
+  const FIM_PROMO = new Date("2027-01-01T00:00:00-03:00");
+  const promoAtiva = () => new Date() < FIM_PROMO;
+  const CFG = window.PM_CONFIG || {};
+  const RASCUNHO = "pm-formulario-rascunho";
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const brl = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const digits = s => String(s ?? "").replace(/\D/g, "");
+  const novaCrianca = () => ({ nome: "", tema: "", escola: "", serie: "", itens: {}, cores: {}, aberta: true });
+
+  let st = { criancas: [novaCrianca()], entrega: "retirada", pagamento: "Pix" };
+  let enviando = false;
+
+  // ---------- rascunho (se a pessoa sair e voltar) ----------
+  function salvarRascunho() {
+    try {
+      lerCampos();
+      localStorage.setItem(RASCUNHO, JSON.stringify({ st, campos: Object.fromEntries(["resp", "tel", "email", "cep", "numero", "rua", "compl", "obs"].map(id => [id, $(id).value])) }));
+    } catch (e) { /* sem armazenamento */ }
+  }
+  function lerRascunho() {
+    try {
+      const r = JSON.parse(localStorage.getItem(RASCUNHO) || "null");
+      if (!r || !r.st || !Array.isArray(r.st.criancas) || !r.st.criancas.length) return;
+      st = { ...st, ...r.st };
+      st.criancas = st.criancas.map(k => ({ ...novaCrianca(), ...k }));
+      Object.entries(r.campos || {}).forEach(([id, v]) => { if ($(id)) $(id).value = v || ""; });
+    } catch (e) { /* ignora */ }
+  }
+
+  // ---------- crianças ----------
+  function lerCampos() {
+    document.querySelectorAll("[data-kid]").forEach(el => {
+      const k = st.criancas[+el.dataset.kid]; if (!k) return;
+      ["nome", "tema", "escola", "serie"].forEach(f => { const i = el.querySelector(`[data-f="${f}"]`); if (i) k[f] = i.value; });
+    });
+  }
+
+  function htmlProdutos(k, n) {
+    return GRUPOS.map(g => `<div class="grupo" style="--gc:${g.cor}"><h4>${esc(g.nome)}</h4>${g.itens.map(p => {
+      const q = k.itens[p.id] || 0;
+      return `<div class="prod${q ? " on" : ""}">
+        <img src="fotos/${p.foto}.jpg" alt="" loading="lazy" width="64" height="64">
+        <div><div class="nm">${esc(p.nome)}${p.novo ? '<span class="novo">Novo</span>' : ""}</div><div class="ds">${esc(p.ds)}</div><div class="pr">${p.id === "kit-completo" ? "<s>R$ 315,50</s>" : ""}${brl(p.preco)}</div></div>
+        <div class="step" role="group" aria-label="Quantidade de ${esc(p.nome)}"><button type="button" data-menos="${n}|${p.id}" aria-label="Tirar um">−</button><output>${q}</output><button type="button" data-mais="${n}|${p.id}" aria-label="Pôr mais um">+</button></div>
+        ${p.cor && q ? `<div class="extra"><label class="f" style="margin-top:4px">Cor do estojo e da toalha<select data-cor="${n}|${p.id}"><option value="">Escolha a cor</option>${CORES.map(c => `<option${k.cores[p.id] === c ? " selected" : ""}>${c}</option>`).join("")}</select></label></div>` : ""}
+      </div>`;
+    }).join("")}</div>`).join("");
+  }
+
+  function desenharKids() {
+    const multi = st.criancas.length > 1;
+    $("kids").innerHTML = st.criancas.map((k, n) => {
+      const qtd = Object.values(k.itens).reduce((a, b) => a + b, 0);
+      return `<div class="kid" data-kid="${n}">
+        <div class="kid-h"><h3>${multi ? `Criança ${n + 1}` : "Criança"}${k.nome && !k.aberta ? ": " + esc(k.nome) : ""}</h3>${multi ? `<button type="button" class="btn link" data-rm="${n}">Remover</button>` : ""}</div>
+        <div class="grid2">
+          <label class="f">Nome para personalizar<input type="text" data-f="nome" value="${esc(k.nome)}" maxlength="60" placeholder="Como vai na etiqueta"></label>
+          <label class="f">Tema<input type="text" data-f="tema" value="${esc(k.tema)}" maxlength="80" placeholder="Ex.: Stitch, Dinossauros"></label>
+          <label class="f">Escola <span class="opt">(opcional)</span><input type="text" data-f="escola" value="${esc(k.escola)}" maxlength="80"></label>
+          <label class="f">Série ou ano <span class="opt">(opcional)</span><input type="text" data-f="serie" value="${esc(k.serie)}" maxlength="30" placeholder="Ex.: 3º ano"></label>
+        </div>
+        ${k.aberta ? htmlProdutos(k, n) : ""}
+        <button type="button" class="btn small mostrar" data-abrir="${n}">${k.aberta ? "Esconder produtos" : `Ver produtos${qtd ? ` (${qtd} ${qtd === 1 ? "escolhido" : "escolhidos"})` : ""}`}</button>
+      </div>`;
+    }).join("");
+  }
+
+  function mudarQtd(n, id, d) {
+    lerCampos();
+    const k = st.criancas[n]; const q = Math.max(0, Math.min(20, (k.itens[id] || 0) + d));
+    if (q) k.itens[id] = q; else { delete k.itens[id]; delete k.cores[id]; }
+    const y = window.scrollY; desenharKids(); window.scrollTo(0, y); atualizar();
+  }
+
+  $("kids").addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.mais) { const [n, id] = b.dataset.mais.split("|"); mudarQtd(+n, id, 1); }
+    else if (b.dataset.menos) { const [n, id] = b.dataset.menos.split("|"); mudarQtd(+n, id, -1); }
+    else if (b.dataset.rm) { lerCampos(); st.criancas.splice(+b.dataset.rm, 1); desenharKids(); atualizar(); }
+    else if (b.dataset.abrir) { lerCampos(); const k = st.criancas[+b.dataset.abrir]; k.aberta = !k.aberta; desenharKids(); atualizar(); }
+  });
+  $("kids").addEventListener("change", ev => {
+    const s = ev.target.closest("[data-cor]"); if (s) { const [n, id] = s.dataset.cor.split("|"); st.criancas[+n].cores[id] = s.value; s.classList.remove("invalido"); }
+    salvarRascunho();
+  });
+  $("kids").addEventListener("input", ev => { ev.target.classList.remove("invalido"); lerCampos(); atualizar(); });
+  $("add-kid").onclick = () => {
+    lerCampos();
+    st.criancas.forEach(k => k.aberta = false);
+    const ant = st.criancas[st.criancas.length - 1];
+    const nova = novaCrianca(); if (ant) nova.escola = ant.escola;
+    st.criancas.push(nova); desenharKids(); atualizar();
+    const el = document.querySelector(`[data-kid="${st.criancas.length - 1}"] [data-f="nome"]`); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  };
+
+  // ---------- entrega e pagamento ----------
+  function desenharEntrega() {
+    document.querySelectorAll("[data-ent]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ent === st.entrega));
+    $("ent-campos").hidden = st.entrega === "retirada";
+    $("ret-hint").hidden = st.entrega !== "retirada";
+    $("ent-hint").textContent = st.entrega === "sedex" ? "O valor do Sedex é calculado pelo CEP e pelos produtos, e a gente envia junto com o valor final." : "O valor do Uber Moto depende da distância, e a gente envia junto com o valor final.";
+  }
+  document.querySelectorAll("[data-ent]").forEach(b => b.onclick = () => { st.entrega = b.dataset.ent; desenharEntrega(); atualizar(); });
+  document.querySelectorAll("[data-pag]").forEach(b => b.onclick = () => { st.pagamento = b.dataset.pag; document.querySelectorAll("[data-pag]").forEach(x => x.setAttribute("aria-pressed", x === b)); salvarRascunho(); });
+
+  // Endereço pelo CEP (ViaCEP)
+  let ultimoCep = "";
+  $("cep").addEventListener("input", async e => {
+    let d = digits(e.target.value).slice(0, 8);
+    e.target.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+    if (d.length !== 8 || d === ultimoCep) return;
+    ultimoCep = d;
+    try {
+      const r = await fetch(`https://viacep.com.br/ws/${d}/json/`);
+      const j = await r.json();
+      if (j && !j.erro && !$("rua").value.trim()) {
+        $("rua").value = [j.logradouro, j.bairro, j.localidade && j.uf ? `${j.localidade} - ${j.uf}` : j.localidade].filter(Boolean).join(", ");
+        $("numero").focus(); salvarRascunho();
+      }
+    } catch (err) { /* sem problema, a pessoa digita */ }
+  });
+  $("tel").addEventListener("input", e => {
+    const d = digits(e.target.value).slice(0, 11);
+    e.target.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  });
+  ["resp", "tel", "email", "numero", "rua", "compl", "obs"].forEach(id => $(id).addEventListener("input", e => { e.target.classList.remove("invalido"); salvarRascunho(); }));
+
+  // ---------- resumo ----------
+  function calcular() {
+    const linhas = [];
+    st.criancas.forEach((k, n) => Object.entries(k.itens).forEach(([id, q]) => {
+      const p = PRODUTOS[id]; if (p && q > 0) linhas.push({ n, p, q, v: p.preco * q });
+    }));
+    const subtotal = Math.round(linhas.reduce((a, l) => a + l.v, 0) * 100) / 100;
+    const desconto = promoAtiva() ? Math.round(subtotal * 0.10 * 100) / 100 : 0;
+    return { linhas, subtotal, desconto, total: Math.round((subtotal - desconto) * 100) / 100, qtd: linhas.reduce((a, l) => a + l.q, 0) };
+  }
+  function atualizar() {
+    const c = calcular(), multi = st.criancas.length > 1;
+    $("resumo").innerHTML = !c.linhas.length ? `<div class="vazio">Escolha os produtos no passo 1.</div>` :
+      c.linhas.map(l => `<div class="l it"><span>${l.q}× ${esc(l.p.nome)}${multi ? ` · ${esc(st.criancas[l.n].nome || "Criança " + (l.n + 1))}` : ""}</span><span>${brl(l.v)}</span></div>`).join("") +
+      `<div class="l"><span>Produtos</span><span>${brl(c.subtotal)}</span></div>` +
+      (c.desconto ? `<div class="l desc"><span>10% OFF até 31/12/2026</span><span>− ${brl(c.desconto)}</span></div>` : "") +
+      `<div class="l big"><span>Total</span><span>${brl(c.total)}</span></div>` +
+      (st.entrega !== "retirada" ? `<div class="hint">${st.entrega === "sedex" ? "Mais o Sedex" : "Mais o Uber Moto"}, que a gente informa pelo WhatsApp.</div>` : "");
+    $("barra-qtd").textContent = c.qtd ? `${c.qtd} ${c.qtd === 1 ? "produto" : "produtos"}${c.desconto ? " · com 10% OFF" : ""}` : "Nenhum produto ainda";
+    $("barra-total").textContent = brl(c.total);
+    salvarRascunho();
+  }
+
+  // ---------- envio ----------
+  function erro(msg, el) {
+    $("msg").textContent = msg; $("msg").hidden = false;
+    if (el) { el.classList.add("invalido"); el.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(() => el.focus({ preventScroll: true }), 300); }
+    else $("msg").scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function validar() {
+    lerCampos();
+    for (let n = 0; n < st.criancas.length; n++) {
+      const k = st.criancas[n], el = document.querySelector(`[data-kid="${n}"]`);
+      const quem = st.criancas.length > 1 ? ` da criança ${n + 1}` : " da criança";
+      if (!k.nome.trim()) return erro(`Preencha o nome${quem}.`, el.querySelector('[data-f="nome"]'));
+      if (!Object.keys(k.itens).length) { if (!k.aberta) { k.aberta = true; desenharKids(); } return erro(`Escolha pelo menos um produto para ${k.nome.trim()}.`, document.querySelector(`[data-kid="${n}"] .grupo`)); }
+      for (const id of Object.keys(k.itens)) if (PRODUTOS[id].cor && !k.cores[id]) {
+        if (!k.aberta) { k.aberta = true; desenharKids(); }
+        return erro(`Escolha a cor do ${PRODUTOS[id].nome} de ${k.nome.trim()}.`, document.querySelector(`[data-cor="${n}|${id}"]`));
+      }
+    }
+    if ($("resp").value.trim().length < 2) return erro("Preencha o nome do responsável.", $("resp"));
+    const tel = digits($("tel").value);
+    if (tel.length < 10 || tel.length > 11) return erro("Preencha o WhatsApp com DDD.", $("tel"));
+    const em = $("email").value.trim();
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return erro("Confira o e-mail.", $("email"));
+    if (st.entrega !== "retirada") {
+      if (digits($("cep").value).length !== 8) return erro("Preencha o CEP com 8 números.", $("cep"));
+      if (!$("rua").value.trim()) return erro("Preencha a rua, o bairro e a cidade.", $("rua"));
+      if (!$("numero").value.trim()) return erro("Preencha o número do endereço.", $("numero"));
+    }
+    return true;
+  }
+  function montarPedido() {
+    const c = calcular();
+    const end = st.entrega === "retirada" ? "" : [$("rua").value.trim().split(",")[0] + ", " + $("numero").value.trim(), $("compl").value.trim(), ...$("rua").value.trim().split(",").slice(1).map(s => s.trim())].filter(Boolean).join(", ");
+    return {
+      versao: 1,
+      responsavel: $("resp").value.trim(),
+      telefone: digits($("tel").value),
+      email: $("email").value.trim(),
+      criancas: st.criancas.map(k => ({
+        nome: k.nome.trim(), tema: k.tema.trim(), escola: k.escola.trim(), serie: k.serie.trim(),
+        itens: Object.entries(k.itens).map(([id, q]) => ({ produto: id, qtd: q, ...(k.cores[id] ? { cor: k.cores[id] } : {}) })),
+      })),
+      entrega: st.entrega === "retirada" ? { tipo: "retirada" } : { tipo: st.entrega, cep: digits($("cep").value), endereco: end },
+      pagamento: st.pagamento,
+      obs: $("obs").value.trim(),
+      estimativa: { subtotal: c.subtotal, desconto: c.desconto, total: c.total },
+    };
+  }
+  async function enviar() {
+    if (enviando) return;
+    $("msg").hidden = true;
+    if (validar() !== true) return;
+    if ($("site").value) { mostrarOk("ENVIADO"); return; }
+    if (!CFG.url || !CFG.chave) return erro("O formulário está fora do ar agora. Mande o pedido pelo WhatsApp, por favor.");
+    enviando = true; $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
+    try {
+      const r = await fetch(CFG.url + "/rest/v1/rpc/enviar_pedido", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: CFG.chave },
+        body: JSON.stringify({ dados: montarPedido() }),
+      });
+      const j = await r.json().catch(() => null);
+      if (!r.ok) throw new Error((j && j.message) || "erro");
+      mostrarOk(String(j));
+    } catch (e) {
+      const m = e && e.message && !/fetch|network|erro|load/i.test(e.message) ? e.message : "";
+      erro(navigator.onLine === false ? "Sem internet. Conecte-se e toque em Enviar de novo; seu pedido continua aqui." : (m ? m + "." : "Não foi possível enviar agora. Tente de novo em instantes; seu pedido continua aqui."));
+    } finally { enviando = false; $("enviar").disabled = false; $("enviar").textContent = "Enviar pedido"; }
+  }
+  function mostrarOk(proto) {
+    $("proto").textContent = proto;
+    $("ok-frete").textContent = st.entrega === "sedex" ? ", já com o Sedex" : st.entrega === "uber" ? ", já com o Uber Moto" : "";
+    $("form").hidden = true; $("barra").hidden = true; $("ok").hidden = false;
+    try { localStorage.removeItem(RASCUNHO); } catch (e) { /* ignora */ }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("enviar").onclick = enviar;
+  $("form").onsubmit = e => { e.preventDefault(); enviar(); };
+  $("copiar-pix").onclick = async () => { try { await navigator.clipboard.writeText("papelemagia@icloud.com"); $("copiar-pix").textContent = "Copiado!"; } catch (e) { $("copiar-pix").textContent = "Copie acima"; } };
+  $("novo").onclick = () => { st = { criancas: [novaCrianca()], entrega: "retirada", pagamento: "Pix" }; ["obs"].forEach(id => $(id).value = ""); $("ok").hidden = true; $("form").hidden = false; $("barra").hidden = false; iniciar(); window.scrollTo(0, 0); };
+
+  function iniciar() {
+    $("promo").hidden = !promoAtiva();
+    desenharKids(); desenharEntrega();
+    document.querySelectorAll("[data-pag]").forEach(x => x.setAttribute("aria-pressed", x.dataset.pag === st.pagamento));
+    atualizar();
+  }
+  lerRascunho();
+  iniciar();
+})();
+</script>
+</body>
+</html>

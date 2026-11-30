@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const CFG = window.PM_CONFIG || {};
-  const TABELAS = ["pedidos", "clientes", "config"];
+  const TABELAS = ["pedidos", "clientes", "config", "solicitacoes"];
   let sb = null;
 
   function erroDoSupabase(e) {
