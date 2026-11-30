@@ -100,12 +100,6 @@
         };
       },
       doc(caminho) { const [tabela, id] = caminho.split("/"); return docRef(tabela, id); },
-      // Funções do banco (ex.: criar_cobranca, que gera o link de pagamento do Mercado Pago)
-      async rpc(nome, args) {
-        const { data, error } = await sb.rpc(nome, args);
-        if (error) throw erroDoSupabase(error);
-        return data;
-      },
     };
   }
 
