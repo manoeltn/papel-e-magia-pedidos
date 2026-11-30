@@ -37,3 +37,14 @@ Os preços usados no pedido são sempre os do catálogo do app, não os que o fo
 
 Ao mudar o catálogo, atualize a lista de produtos nos dois lugares: `CATALOGO_PADRAO` em `index.html`
 e `GRUPOS` em `pedido/index.html` (os ids precisam ser os mesmos).
+
+## Pagamento
+
+Por enquanto o pagamento é só por Pix (chave `papelemagia@icloud.com`), mostrada no formulário e na tela final
+com o valor do pedido. Outras formas de pagamento são combinadas pelo WhatsApp.
+Para pôr um botão do WhatsApp da loja na tela final, preencha `WHATSAPP_LOJA` em `pedido/index.html`.
+
+A integração com o Mercado Pago (Pix automático, cartão e aviso de pagamento no app) está pronta e guardada:
+a migração `20261130000000_pagamento_mercado_pago.sql` e a Edge Function `supabase/functions/mercado-pago/`
+já estão no Supabase, mas o site não usa. A parte do site está no commit `e7db645` (`git cherry-pick e7db645`).
+Falta salvar o token `MP_ACCESS_TOKEN` nos segredos do Supabase.
