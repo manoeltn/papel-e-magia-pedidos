@@ -5,6 +5,7 @@ App de pedidos da papelaria Papel & Magia (Rua Tabor, 456). Usado pelo Manoel e 
 ## Como funciona
 
 - **Site**: GitHub Pages, a partir da pasta raiz deste repositório.
+  App da equipe: `https://papelemagia.github.io/` (organização `papelemagia` no GitHub).
 - **Dados e login**: Supabase (projeto `papel-e-magia-pedidos`, servidor em São Paulo).
   Só os e-mails da tabela `equipe` conseguem criar senha e ver os pedidos.
 - **Instalar no celular**: abrir o endereço do app no navegador e escolher
@@ -27,7 +28,11 @@ Quem protege os dados são as regras do banco (RLS): sem login de alguém da equ
 
 ## Formulário de pedido para clientes
 
-Endereço: `https://manoeltn.github.io/papel-e-magia-pedidos/pedido/`
+Endereço: `https://papelemagia.github.io/pedido/`
+
+Todos os caminhos do código são relativos, então o site funciona em qualquer endereço.
+O endereço antigo (`manoeltn.github.io/papel-e-magia-pedidos/`) deixou de funcionar
+quando o repositório foi para a organização `papelemagia`.
 
 O cliente escolhe os produtos de cada criança, preenche os dados e a entrega, e envia.
 O pedido cai na tabela `solicitacoes` pela função `enviar_pedido`, que confere os dados
